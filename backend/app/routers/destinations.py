@@ -27,6 +27,7 @@ INITIAL_DESTINATIONS = [
         "best_for": "A little bit of everything",
         "rating": "4.9",
         "is_published": True,
+        "featured": True,
         "media": [
             {
                 "url": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1400&q=85",
@@ -53,6 +54,7 @@ INITIAL_DESTINATIONS = [
         "best_for": "Mountain lovers",
         "rating": "4.9",
         "is_published": True,
+        "featured": True,
         "media": [
             {
                 "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85",
@@ -157,6 +159,7 @@ INITIAL_DESTINATIONS = [
         "best_for": "A change of scenery",
         "rating": "4.9",
         "is_published": True,
+        "featured": True,
         "media": [
             {
                 "url": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85",
@@ -185,6 +188,7 @@ def list_public_destinations(
     search: str | None = None,
     region: str | None = None,
     country: str | None = None,
+    featured: bool | None = None,
     db: Session = Depends(get_db),
 ):
     seed_destinations_if_empty(db)
@@ -207,6 +211,8 @@ def list_public_destinations(
         q = q.where(Destination.region.ilike(region))
     if country:
         q = q.where(Destination.country.ilike(country))
+    if featured is not None:
+        q = q.where(Destination.featured == featured)
 
     total = db.scalar(select(func.count()).select_from(q.subquery()))
     items = db.scalars(

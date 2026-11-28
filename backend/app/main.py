@@ -2,11 +2,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.database import Base, SessionLocal, engine
+from app.core.database import Base, SessionLocal, engine, is_sqlite
 from app.core.security import hash_password
 from app.models import User
 from app.routers import admin, auth, destinations, docs, projects, users
@@ -46,6 +46,11 @@ def seed_first_admin_if_missing(db: Session) -> None:
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)  # use Alembic migrations for production schema changes
     with SessionLocal() as db:
+        if is_sqlite:
+            cols = [row[1] for row in db.execute(text("PRAGMA table_info(destinations)")).fetchall()]
+            if cols and "featured" not in cols:
+                db.execute(text("ALTER TABLE destinations ADD COLUMN featured BOOLEAN DEFAULT 0"))
+                db.commit()
         seed_first_admin_if_missing(db)
         seed_destinations_if_empty(db)
     yield

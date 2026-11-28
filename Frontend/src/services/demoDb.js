@@ -3,6 +3,71 @@ import { destinations as seedDestinations } from "../data/destinations";
 
 const STORAGE_KEY = "yatrio_demo_db_destinations";
 const ANALYTICS_KEY = "yatrio_demo_db_analytics";
+const PROJECTS_KEY = "yatrio_demo_db_projects";
+const FAVORITES_KEY = "yatrio_demo_db_favorites";
+
+function getInitialProjects() {
+  return [
+    {
+      id: "proj-1",
+      name: "Winter Kerala Slow Escape",
+      description: "Alleppey backwaters & tea plantation walks",
+      status: "draft",
+      data: { travelers: 2, vibe: "Slow Morings", budget: 35000, days: 6 },
+      created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
+    },
+    {
+      id: "proj-2",
+      name: "Ladakh High Passes Roadtrip",
+      description: "Pangong Tso & Nubra Valley stargazing",
+      status: "confirmed",
+      data: { travelers: 4, vibe: "Mountain Passes", budget: 68000, days: 8 },
+      created_at: new Date(Date.now() - 86400000 * 5).toISOString(),
+    },
+  ];
+}
+
+export function loadDemoProjects() {
+  try {
+    const raw = localStorage.getItem(PROJECTS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {}
+  const initial = getInitialProjects();
+  saveDemoProjects(initial);
+  return initial;
+}
+
+export function saveDemoProjects(projects) {
+  try {
+    localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+  } catch {}
+}
+
+function getInitialFavorites() {
+  return ["kerala", "ladakh"];
+}
+
+export function loadDemoFavorites() {
+  try {
+    const raw = localStorage.getItem(FAVORITES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {}
+  const initial = getInitialFavorites();
+  saveDemoFavorites(initial);
+  return initial;
+}
+
+export function saveDemoFavorites(favs) {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
+  } catch {}
+}
 
 // Initialize initial dataset from seed destinations
 function getInitialDestinations() {
@@ -296,5 +361,77 @@ export const demoDb = {
       is_active: true,
       created_at: new Date().toISOString(),
     };
+  },
+
+  // 9. Demo Projects (Trips)
+  getProjects() {
+    const list = loadDemoProjects();
+    return {
+      items: list,
+      total: list.length,
+      page: 1,
+      page_size: 50,
+    };
+  },
+
+  createProject(data) {
+    const list = loadDemoProjects();
+    const newProj = {
+      id: `proj-${Date.now()}`,
+      name: data.name || "Custom Trip",
+      description: data.description || "",
+      status: data.status || "draft",
+      data: data.data || {},
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    list.unshift(newProj);
+    saveDemoProjects(list);
+    return newProj;
+  },
+
+  deleteProject(id) {
+    const list = loadDemoProjects();
+    const filtered = list.filter((p) => String(p.id) !== String(id));
+    saveDemoProjects(filtered);
+    return { success: true, id };
+  },
+
+  // 10. Demo Favorites (Wishlist)
+  getFavorites() {
+    const favSlugs = loadDemoFavorites();
+    const dests = loadDemoDestinations();
+    return favSlugs.map((slug) => dests.find((d) => d.slug === slug)).filter(Boolean);
+  },
+
+  addFavorite(slug) {
+    const favs = loadDemoFavorites();
+    if (!favs.includes(slug)) {
+      favs.push(slug);
+      saveDemoFavorites(favs);
+    }
+    return { success: true, slug };
+  },
+
+  removeFavorite(slug) {
+    let favs = loadDemoFavorites();
+    favs = favs.filter((s) => s !== slug);
+    saveDemoFavorites(favs);
+    return { success: true, slug };
+  },
+
+  // 11. Demo Users
+  getUsers() {
+    return {
+      items: [this.getDemoAdminUser(), this.getDemoTravelerUser()],
+      total: 2,
+      page: 1,
+      page_size: 20,
+    };
+  },
+
+  // 12. Demo Regions
+  getRegions() {
+    return ["All regions", "North", "South", "East", "West", "Beyond"];
   },
 };

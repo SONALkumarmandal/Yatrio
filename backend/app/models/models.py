@@ -107,6 +107,7 @@ class Destination(Base):
     best_for: Mapped[str | None] = mapped_column(String(100), nullable=True)
     rating: Mapped[str | None] = mapped_column(String(10), default="4.9")
     is_published: Mapped[bool] = mapped_column(Boolean, default=True)
+    featured: Mapped[bool] = mapped_column(Boolean, default=False)
     # list of {url, public_id, resource_type, format, bytes}
     media: Mapped[list] = mapped_column(JsonType, default=list)
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))

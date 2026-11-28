@@ -20,7 +20,9 @@ class DestinationBase(BaseModel):
     best_for: str | None = None
     rating: str | None = "4.9"
     is_published: bool = True
+    featured: bool = False
     media: list[dict] = []
+
 
 
 class DestinationCreate(DestinationBase):
@@ -43,6 +45,7 @@ class DestinationUpdate(BaseModel):
     best_for: str | None = None
     rating: str | None = None
     is_published: bool | None = None
+    featured: bool | None = None
     media: list[dict] | None = None
 
 
@@ -65,6 +68,7 @@ class DestinationOut(BaseModel):
     best_for: str | None = None
     rating: str | None = "4.9"
     is_published: bool
+    featured: bool = False
     media: list[dict] = []
     created_by: int | None = None
     created_at: datetime

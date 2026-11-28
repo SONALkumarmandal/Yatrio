@@ -396,3 +396,84 @@ def test_user_projects(client):
     list_res = client.get("/api/projects", headers=headers)
     assert list_res.status_code == 200
     assert any(p["id"] == project_id for p in list_res.json()["items"])
+
+
+def test_admin_analytics_overview(client):
+    login = client.post(
+        "/api/auth/login",
+        json={"email": "admin_test@yatrio.com", "password": "Admin12345!"},
+    )
+    headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+    res = client.get("/api/admin/analytics/overview", headers=headers)
+    assert res.status_code == 200
+    data = res.json()
+    assert "total_destinations" in data
+    assert "published_destinations" in data
+    assert "total_users" in data
+    assert data["total_destinations"] >= 6
+
+
+def test_admin_destination_json_create_update_toggle(client):
+    login = client.post(
+        "/api/auth/login",
+        json={"email": "admin_test@yatrio.com", "password": "Admin12345!"},
+    )
+    headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+    # 1. Create with JSON
+    create_res = client.post(
+        "/api/admin/destinations",
+        headers=headers,
+        json={
+            "title": "Hampi Heritage Ruins",
+            "slug": "hampi-heritage",
+            "city": "Hampi",
+            "state": "Karnataka",
+            "region": "South",
+            "price": "21000",
+            "duration_days": 5,
+            "is_published": True,
+            "featured": False,
+            "image": "https://images.unsplash.com/photo-1600100397608-f010f443b740?auto=format&fit=crop&w=1200",
+        },
+    )
+    assert create_res.status_code == 201
+    created = create_res.json()
+    dest_id = created["id"]
+    assert created["slug"] == "hampi-heritage"
+    assert created["featured"] is False
+
+    # 2. Toggle featured with JSON
+    put_feat = client.put(
+        f"/api/admin/destinations/{dest_id}",
+        headers=headers,
+        json={"featured": True},
+    )
+    assert put_feat.status_code == 200
+    assert put_feat.json()["featured"] is True
+
+    # 3. Toggle published with JSON
+    put_pub = client.put(
+        f"/api/admin/destinations/{dest_id}",
+        headers=headers,
+        json={"is_published": False},
+    )
+    assert put_pub.status_code == 200
+    assert put_pub.json()["is_published"] is False
+
+    # Clean up
+    del_res = client.delete(f"/api/admin/destinations/{dest_id}", headers=headers)
+    assert del_res.status_code == 204
+
+
+def test_featured_destinations_filter(client):
+    res_all = client.get("/api/destinations")
+    assert res_all.status_code == 200
+
+    res_feat = client.get("/api/destinations?featured=true")
+    assert res_feat.status_code == 200
+    featured_items = res_feat.json()["items"]
+    assert len(featured_items) >= 1
+    assert all(item["featured"] is True for item in featured_items)
+

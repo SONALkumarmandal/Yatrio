@@ -139,7 +139,11 @@ function handleDemoDbRequest(endpoint, options = {}) {
     }
   }
 
-  // 9. Single Destination by Slug (/destinations/:slug)
+  // 9. Single Destination by Slug (/destinations/:slug) or Regions (/destinations/regions)
+  if (pathname === "/destinations/regions" && method === "GET") {
+    return demoDb.getRegions();
+  }
+
   const pubDestMatch = pathname.match(/^\/destinations\/([^/]+)$/);
   if (pubDestMatch && method === "GET") {
     const slug = pubDestMatch[1];
@@ -150,6 +154,43 @@ function handleDemoDbRequest(endpoint, options = {}) {
       throw error;
     }
     return dest;
+  }
+
+  // 10. Admin Users
+  if (pathname === "/admin/users" && method === "GET") {
+    return demoDb.getUsers();
+  }
+
+  // 11. User Favorites
+  if (pathname === "/users/me/favorites" && method === "GET") {
+    return demoDb.getFavorites();
+  }
+
+  const favMatch = pathname.match(/^\/users\/me\/favorites\/([^/]+)$/);
+  if (favMatch) {
+    const slug = decodeURIComponent(favMatch[1]);
+    if (method === "PUT" || method === "POST") {
+      return demoDb.addFavorite(slug);
+    }
+    if (method === "DELETE") {
+      return demoDb.removeFavorite(slug);
+    }
+  }
+
+  // 12. User Projects (Trips)
+  if (pathname === "/projects") {
+    if (method === "GET") {
+      return demoDb.getProjects();
+    }
+    if (method === "POST") {
+      const data = parseBody(options.body);
+      return demoDb.createProject(data);
+    }
+  }
+
+  const projMatch = pathname.match(/^\/projects\/([^/]+)$/);
+  if (projMatch && method === "DELETE") {
+    return demoDb.deleteProject(projMatch[1]);
   }
 
   // Fallback
