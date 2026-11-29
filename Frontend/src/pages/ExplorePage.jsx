@@ -51,11 +51,10 @@ function DestinationCard({ destination }) {
       </Link>
       <div className="absolute right-3 top-3 z-20">
         <SarcasticSaveButton
-          className="h-8 w-8"
+          className="h-8 min-w-8"
           destination={destination}
           size={16}
           slug={destination.slug}
-          tooltipPosition="left"
         />
       </div>
     </div>

@@ -62,11 +62,10 @@ export function ImageCard({ destination, className = "" }) {
       {/* Floating Sarcastic Wishlist Button */}
       <div className="absolute right-3.5 top-3.5 z-20">
         <SarcasticSaveButton
-          className="h-8 w-8"
+          className="h-8 min-w-8"
           destination={destination}
           size={16}
           slug={slug}
-          tooltipPosition="left"
         />
       </div>
 

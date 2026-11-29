@@ -21,6 +21,7 @@ import {
   Waves,
 } from "lucide-react";
 import { YatreoMark } from "../components/layout/Logo";
+import { SarcasticButton } from "../components/ui/SarcasticButton";
 import { whatsappUrl } from "../data/destinations";
 
 const VIBES = [
@@ -221,6 +222,13 @@ Could you connect me with a human planner on WhatsApp to sketch the route?`;
                   </button>
                 ))}
               </div>
+              {/* Dynamic Party Vibe Roast Note */}
+              <p className="mt-1.5 text-[10px] font-medium text-teal/90 animate-in fade-in duration-200">
+                {travelerType.includes("Solo") && "✨ Main-character energy unlocked. No waiting for friends!"}
+                {travelerType.includes("Couple") && "🌅 Romantic sunsets & unhurried coffee mornings."}
+                {travelerType.includes("Squad") && "💀 WhatsApp group me 10 log the, actual ticket 3 hi karwayenge!"}
+                {travelerType.includes("Family") && "👨‍👩‍👧‍👦 Zero-stress sanitized transit & comfortable stays."}
+              </p>
             </div>
 
             {/* Stepper Count */}
@@ -287,6 +295,14 @@ Could you connect me with a human planner on WhatsApp to sketch the route?`;
               <span>₹35k <span className="hidden sm:inline">(Comfort)</span></span>
               <span>₹70k <span className="hidden sm:inline">(Boutique)</span></span>
               <span>₹1.2L+ <span className="hidden sm:inline">(Luxury)</span></span>
+            </div>
+
+            {/* Dynamic Budget Vibe Indicator */}
+            <div className="mt-2 rounded-lg bg-teal/5 px-2.5 py-1 text-[11px] font-medium text-teal border border-teal/10">
+              {budget < 22000 && "🍜 Scenic budget wanderer · Scenic drives & cozy homestays."}
+              {budget >= 22000 && budget < 45000 && "✨ Balanced comfort · Private driver, boutique stays & daily breakfasts."}
+              {budget >= 45000 && budget < 80000 && "🍷 Premium scenic luxury · Heritage estate stays & secret viewpoints."}
+              {budget >= 80000 && "👑 Royalty unlocked · Private chalets, 5-star respite & 100% white-glove treatment."}
             </div>
           </div>
 
@@ -412,17 +428,23 @@ Could you connect me with a human planner on WhatsApp to sketch the route?`;
             </div>
           </div>
 
-          {/* Ticket Footer Actions */}
+          {/* Ticket Footer Actions with Morphing Sarcastic Button */}
           <div className="mt-3.5 space-y-2">
-            <a
+            <SarcasticButton
+              as="a"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-deep shadow-md transition-all hover:bg-[#ffd07e]"
+              defaultText="Plan with Human on WhatsApp"
               href={whatsappUrl(blueprintMessage)}
+              icon={MessageCircle}
               rel="noreferrer"
+              roasts={[
+                "No bots. Real Human Planner ⚡",
+                "Overthinking won't book flights ✈️",
+                "Group chat delayed? Solo flex! 🏔️",
+                "Replies in ~4 mins on WhatsApp 👋",
+              ]}
               target="_blank"
-            >
-              <MessageCircle size={15} />
-              <span>Plan with Human on WhatsApp</span>
-            </a>
+            />
 
             <button
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-cream/25 bg-deep/25 px-4 py-2 text-xs font-semibold text-cream transition hover:bg-deep/45"

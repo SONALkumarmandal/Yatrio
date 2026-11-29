@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { Eyebrow } from "../components/ui/Eyebrow";
+import { SarcasticButton } from "../components/ui/SarcasticButton";
 import { whatsappUrl } from "../data/destinations";
 
 const PACKAGES = [
@@ -192,14 +193,30 @@ const DESTINATION_FILTERS = [
   "Srinagar",
 ];
 
+const VIBE_CATEGORIES = [
+  { id: "all", label: "🌍 All Boarding Passes" },
+  { id: "burnout", label: "🥱 Corporate Burnout Cure", keys: ["bali", "kerala", "sri-lanka"] },
+  { id: "aesthetic", label: "📸 Main Character & Aesthetic", keys: ["bali", "vietnam", "thailand"] },
+  { id: "coast", label: "🏖️ Golden Hour & Coastal Glow", keys: ["goa", "thailand", "bali"] },
+  { id: "mountains", label: "🏔️ High Altitude & Serenity", keys: ["srinagar", "kashmir", "ladakh"] },
+];
+
 export function PackagesPage() {
   const [selectedDestination, setSelectedDestination] = useState("All Packages");
+  const [selectedVibe, setSelectedVibe] = useState("all");
   const [cardViews, setCardViews] = useState({});
 
-  const filtered =
-    selectedDestination === "All Packages"
-      ? PACKAGES
-      : PACKAGES.filter((p) => p.destinationKey.toLowerCase() === selectedDestination.toLowerCase());
+  const filtered = PACKAGES.filter((p) => {
+    const matchesDest =
+      selectedDestination === "All Packages" ||
+      p.destinationKey.toLowerCase() === selectedDestination.toLowerCase();
+
+    if (!matchesDest) return false;
+
+    if (selectedVibe === "all") return true;
+    const cat = VIBE_CATEGORIES.find((c) => c.id === selectedVibe);
+    return cat ? cat.keys.includes(p.slug.toLowerCase()) : true;
+  });
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 pt-6 pb-14 sm:px-8 sm:pt-8 sm:pb-14">
@@ -239,14 +256,35 @@ export function PackagesPage() {
         </div>
       </div>
 
-      {/* Destination Filters (Mood filters removed completely) */}
-      <div className="mt-7 flex flex-wrap items-center gap-2 border-b border-sand pb-4">
+      {/* Vibe / Corporate Burnout Quick Filter Pills */}
+      <div className="mt-7 flex flex-wrap items-center gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-warm-dark mr-1">
+          Pick your vibe:
+        </span>
+        {VIBE_CATEGORIES.map((vibe) => (
+          <button
+            key={vibe.id}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+              selectedVibe === vibe.id
+                ? "bg-amber-400 text-deep shadow-xs ring-2 ring-amber-300/50"
+                : "border border-sand bg-white text-ink/75 hover:border-amber-400/50 hover:bg-amber-50/50"
+            }`}
+            onClick={() => setSelectedVibe(vibe.id)}
+            type="button"
+          >
+            {vibe.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Destination Filters */}
+      <div className="mt-3 flex flex-wrap items-center gap-1.5 border-b border-sand pb-4">
         {DESTINATION_FILTERS.map((dest) => (
           <button
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
               selectedDestination === dest
-                ? "bg-teal text-cream shadow-sm"
-                : "border border-sand bg-white text-muted hover:border-teal/40 hover:text-ink"
+                ? "bg-teal text-cream shadow-sm font-semibold"
+                : "border border-sand bg-white/70 text-muted hover:border-teal/40 hover:text-ink"
             }`}
             key={dest}
             onClick={() => setSelectedDestination(dest)}
@@ -374,15 +412,22 @@ export function PackagesPage() {
                     >
                       <span>Itinerary Dekho 👀</span>
                     </Link>
-                    <a
-                      className="button-gold flex-1 px-3 py-2.5 text-center text-xs font-bold justify-center gap-1.5 whitespace-nowrap"
+                    <SarcasticButton
+                      as="a"
+                      className="button-gold flex-1 px-2.5 py-2.5 text-center text-xs font-bold justify-center gap-1.5 shadow-xs"
+                      defaultText="Scene Banao 🚀"
                       href={whatsappUrl(`Hi Yatreo! Mujhe "${pkg.title}" (${pkg.code}) ka scene banana hai! Can you share custom itinerary & quote?`)}
+                      icon={MessageCircle}
                       rel="noreferrer"
+                      roasts={[
+                        "Slack: OOO 🏖️",
+                        "Boss won't know 🤫",
+                        "Burnout cure 🧘",
+                        "Direct Human ⚡",
+                        "Pack bags! 🧳",
+                      ]}
                       target="_blank"
-                    >
-                      <MessageCircle size={14} />
-                      <span>Scene Banao 🚀</span>
-                    </a>
+                    />
                   </div>
                 </div>
               </div>

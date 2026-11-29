@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Heart, LogOut, Menu, MessageCircle, Shield, Sparkles, User, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { SarcasticButton } from "../ui/SarcasticButton";
 import { useAuth } from "../../context/AuthContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { whatsappUrl } from "../../data/destinations";
@@ -155,19 +156,26 @@ export function Header() {
             </Link>
           )}
 
-          <a
+          <SarcasticButton
+            as="a"
             className={`hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider shadow-sm transition-all md:inline-flex ${
               isOverlay
                 ? "border border-white/25 bg-teal/90 text-cream backdrop-blur-md hover:bg-teal"
                 : "bg-teal text-cream hover:bg-teal-hover"
             }`}
+            defaultText="Plan on WhatsApp"
             href={whatsappUrl("Hi Yatreo! I’d like to plan a holiday.")}
+            icon={MessageCircle}
             rel="noopener noreferrer"
+            roasts={[
+              "No Chatbots. Real Human 👋",
+              "Free Itinerary. Zero Spam 🛡️",
+              "Goa plan ya sach me chalenge? 🏖️",
+              "Say Hi! Replies in ~4 mins ⚡",
+              "Overthinking won't book tickets ✈️",
+            ]}
             target="_blank"
-          >
-            <MessageCircle size={14} />
-            <span>Plan on WhatsApp</span>
-          </a>
+          />
 
           {/* Mobile menu toggle */}
           <button

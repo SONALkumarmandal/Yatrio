@@ -16,6 +16,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { useWishlist } from "../context/WishlistContext";
 import { YatreoMark } from "../components/layout/Logo";
+import { SarcasticButton } from "../components/ui/SarcasticButton";
 import * as projectsApi from "../services/projectsApi";
 import { whatsappUrl } from "../data/destinations";
 
@@ -152,6 +153,37 @@ export function DashboardPage() {
       {/* Wishlist Saved Section */}
       {wishlistDestinations.length > 0 && (
         <div className="mt-10">
+          {/* Wishlist Hoarder Witty Banner */}
+          <div className="mb-4 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 to-amber-100/40 p-4 px-5">
+            <div className="flex items-center gap-3">
+              <span className="text-xl">🧳</span>
+              <div>
+                <p className="text-xs sm:text-sm font-semibold text-amber-950">
+                  You have {wishlistDestinations.length} dreamy trips saved... Manifestation is great, par tickets hum hi karwayenge! ✈️
+                </p>
+                <p className="text-[11px] text-amber-800/80">
+                  Why leave {wishlistDestinations[0]?.title || "them"} sitting in bookmarks? Chat with your concierge.
+                </p>
+              </div>
+            </div>
+            <SarcasticButton
+              as="a"
+              className="button-gold shrink-0 px-4 py-2 text-xs font-bold shadow-xs whitespace-nowrap"
+              defaultText={`Turn ${wishlistDestinations[0]?.name || "Wishlist"} into Real Yatra 🪄`}
+              href={whatsappUrl(
+                `Hi Yatreo! I have ${wishlistDestinations[0]?.name || "my saved trip"} on my wishlist. Let's make it a real trip!`
+              )}
+              icon={MessageCircle}
+              rel="noreferrer"
+              roasts={[
+                "Vacation days won't spend themselves 🏖️",
+                "Boss approved leaves in parallel universe 🤫",
+                "Chat on WhatsApp · Replies in ~4 mins ⚡",
+              ]}
+              target="_blank"
+            />
+          </div>
+
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Heart className="fill-rose-500 text-rose-500" size={18} />

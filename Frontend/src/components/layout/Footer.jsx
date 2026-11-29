@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   BookOpen,
   Heart,
@@ -7,25 +8,58 @@ import {
   Plane,
   ShieldCheck,
   Sparkles,
+  Zap,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
 import { whatsappUrl } from "../../data/destinations";
 
 export function Footer() {
+  const [noBsMode, setNoBsMode] = useState(false);
+
   return (
     <footer className="border-t border-[#e2d7c5] bg-[#112A2D] text-cream">
       <div className="mx-auto max-w-[1240px] px-5 py-14 lg:px-8">
+        {/* Anti-Fine-Print / No-BS View Switcher */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 px-4">
+          <div className="flex items-center gap-2">
+            <Zap className={`transition-colors ${noBsMode ? "text-amber-300" : "text-white/60"}`} size={16} />
+            <span className="text-xs font-semibold uppercase tracking-wider text-cream/90">
+              Reading Mode:
+            </span>
+            <span className="text-xs text-cream/70">
+              {noBsMode ? "Direct & Candid (No Corporate Jargon)" : "Standard Agency View"}
+            </span>
+          </div>
+          <button
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition-all ${
+              noBsMode
+                ? "bg-amber-400 text-deep shadow-md"
+                : "border border-white/20 bg-white/10 text-cream hover:bg-white/20"
+            }`}
+            onClick={() => setNoBsMode((v) => !v)}
+            type="button"
+          >
+            {noBsMode ? "✌️ No-BS Mode ON" : "Toggle No-BS View"}
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           {/* Brand Intro */}
           <div className="md:col-span-2">
             <Logo onDark size="large" />
             <p className="mt-4 max-w-sm text-sm text-cream/75 leading-relaxed">
-              Thoughtfully planned holidays across India and beyond. Real humans, tailored routes, and zero rush.
+              {noBsMode
+                ? "Real itineraries crafted by humans who actually traveled there, not hallucinated by an AI bot. Holidays, handled."
+                : "Thoughtfully planned holidays across India and beyond. Real humans, tailored routes, and zero rush."}
             </p>
             <p className="mt-2 text-xs font-mono text-warm">yatra (journey) + yatri (traveller)</p>
             <p className="mt-1.5 text-xs text-cream/60">
-              Yatreo is a part of <strong className="text-cream font-semibold">Rishav Travels</strong> · Flying High since 25+ years.
+              {noBsMode ? (
+                <>Backed by <strong className="text-cream font-semibold">Rishav Travels</strong> · In business since 1999 (before Google Maps was born).</>
+              ) : (
+                <>Yatreo is a part of <strong className="text-cream font-semibold">Rishav Travels</strong> · Flying High since 25+ years.</>
+              )}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -118,12 +152,18 @@ export function Footer() {
           <div className="flex items-center gap-2.5">
             <Plane className="text-warm rotate-45" size={17} />
             <span className="font-display text-sm sm:text-base font-semibold tracking-wide text-warm">
-              Flying High since more than 25 years
+              {noBsMode
+                ? "25+ years trusted · Real people, real local drivers, real peace of mind."
+                : "Flying High since more than 25 years"}
             </span>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cream/90">
             <ShieldCheck className="text-emerald-400" size={15} />
-            <span>No hidden fees only, not ever</span>
+            <span>
+              {noBsMode
+                ? "Zero hidden cancellation traps · What we quote is what you pay"
+                : "No hidden fees only, not ever"}
+            </span>
           </div>
         </div>
 
