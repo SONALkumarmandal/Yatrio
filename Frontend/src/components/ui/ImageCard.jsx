@@ -1,11 +1,9 @@
-import { ArrowUpRight, Heart, Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useWishlist } from "../../context/WishlistContext";
+import { SarcasticSaveButton } from "./SarcasticSaveButton";
 
 export function ImageCard({ destination, className = "" }) {
   const { slug, name, state, image, price, duration, label, rating, highlights } = destination;
-  const { isSaved, toggleWishlist } = useWishlist();
-  const saved = isSaved(slug);
   const isFeatured = className.includes("destination-tile-featured");
 
   return (
@@ -61,24 +59,16 @@ export function ImageCard({ destination, className = "" }) {
         </div>
       </Link>
 
-      {/* Floating Bookmark Button */}
-      <button
-        aria-label={saved ? `Remove ${name} from saved wishlist` : `Save ${name} to wishlist`}
-        className={`absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-transform duration-200 hover:scale-110 ${
-          saved
-            ? "bg-white text-rose-500 shadow-md"
-            : "bg-ink/50 text-white hover:bg-ink/75"
-        }`}
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          void toggleWishlist(slug, destination);
-        }}
-        title={saved ? "Saved" : "Save trip"}
-        type="button"
-      >
-        <Heart className={saved ? "fill-rose-500 text-rose-500" : "text-white"} size={16} />
-      </button>
+      {/* Floating Sarcastic Wishlist Button */}
+      <div className="absolute right-3.5 top-3.5 z-20">
+        <SarcasticSaveButton
+          className="h-8 w-8"
+          destination={destination}
+          size={16}
+          slug={slug}
+          tooltipPosition="left"
+        />
+      </div>
 
       <div className="flex shrink-0 items-center justify-between border-t border-sand/40 bg-white p-4">
         <div>

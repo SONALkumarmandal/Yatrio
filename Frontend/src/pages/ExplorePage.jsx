@@ -11,42 +11,54 @@ import {
   Star,
 } from "lucide-react";
 import { Eyebrow } from "../components/ui/Eyebrow";
+import { SarcasticSaveButton } from "../components/ui/SarcasticSaveButton";
 import * as destinationsApi from "../services/destinationsApi";
 import { whatsappUrl } from "../data/destinations";
 
 function DestinationCard({ destination }) {
   return (
-    <Link className="destination-card group" to={`/destinations/${destination.slug}`}>
-      <div className="destination-card-photo">
-        <img
-          alt={`${destination.name}, ${destination.state}`}
-          className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.045]"
-          loading="lazy"
-          src={destination.image}
-        />
-        <span className="absolute left-3 top-3 rounded-full border border-white/45 bg-white/90 px-3 py-1 text-[0.67rem] font-semibold uppercase tracking-[0.1em] text-teal backdrop-blur">
-          {destination.region}
-        </span>
-        <span className="absolute bottom-3 right-3 rounded-full bg-white/90 p-2 text-teal">
-          <ArrowUpRight size={17} />
-        </span>
-      </div>
-      <div className="flex items-start justify-between gap-3 px-1 pt-4">
-        <div>
-          <h2 className="font-display text-[1.4rem] font-semibold leading-tight text-ink">
-            {destination.name}
-          </h2>
-          <p className="mt-1 text-sm text-muted">{destination.state}</p>
+    <div className="group relative">
+      <Link className="destination-card block" to={`/destinations/${destination.slug}`}>
+        <div className="destination-card-photo relative">
+          <img
+            alt={`${destination.name}, ${destination.state}`}
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.045]"
+            loading="lazy"
+            src={destination.image}
+          />
+          <span className="absolute left-3 top-3 rounded-full border border-white/45 bg-white/90 px-3 py-1 text-[0.67rem] font-semibold uppercase tracking-[0.1em] text-teal backdrop-blur">
+            {destination.region}
+          </span>
+          <span className="absolute bottom-3 right-3 rounded-full bg-white/90 p-2 text-teal">
+            <ArrowUpRight size={17} />
+          </span>
         </div>
-        <span className="mt-1 flex items-center gap-1 text-sm font-medium text-ink">
-          <Star className="fill-gold text-gold" size={14} /> {destination.rating}
-        </span>
+        <div className="flex items-start justify-between gap-3 px-1 pt-4">
+          <div>
+            <h2 className="font-display text-[1.4rem] font-semibold leading-tight text-ink">
+              {destination.name}
+            </h2>
+            <p className="mt-1 text-sm text-muted">{destination.state}</p>
+          </div>
+          <span className="mt-1 flex items-center gap-1 text-sm font-medium text-ink">
+            <Star className="fill-gold text-gold" size={14} /> {destination.rating}
+          </span>
+        </div>
+        <div className="flex items-center justify-between px-1 pb-1 pt-3">
+          <span className="text-xs text-muted">{destination.duration}</span>
+          <span className="text-sm font-semibold text-teal">from {destination.price}</span>
+        </div>
+      </Link>
+      <div className="absolute right-3 top-3 z-20">
+        <SarcasticSaveButton
+          className="h-8 w-8"
+          destination={destination}
+          size={16}
+          slug={destination.slug}
+          tooltipPosition="left"
+        />
       </div>
-      <div className="flex items-center justify-between px-1 pb-1 pt-3">
-        <span className="text-xs text-muted">{destination.duration}</span>
-        <span className="text-sm font-semibold text-teal">from {destination.price}</span>
-      </div>
-    </Link>
+    </div>
   );
 }
 

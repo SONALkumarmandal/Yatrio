@@ -7,6 +7,7 @@ import {
   Plane,
   ShieldCheck,
   Ship,
+  Sparkles,
   Train,
 } from "lucide-react";
 import { Eyebrow } from "../ui/Eyebrow";
@@ -84,26 +85,35 @@ export function HeroSection({ destinations = [] }) {
                 Holidays, handled. Tell us where you want to go, and a real person plans the rest with you on WhatsApp.
               </p>
 
-              {/* Travel Components Highlight Note */}
-              <div className="mt-1 inline-flex w-fit flex-wrap items-center gap-2 rounded-full border border-teal/15 bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-ink shadow-xs backdrop-blur-sm">
-                <span className="flex items-center gap-1.5 font-medium text-teal">
-                  <Plane className="text-gold" size={13} /> Flight
+              {/* Travel Components Highlight Note - Option A Premium Glassmorphism Bar */}
+              <div className="mt-2.5 inline-flex w-fit flex-wrap items-center gap-2 sm:gap-2.5 rounded-2xl sm:rounded-full border border-gold/45 bg-white/95 px-3.5 py-2 sm:px-4 sm:py-2 text-xs sm:text-[13px] font-semibold text-ink shadow-[0_4px_20px_rgba(244,169,59,0.14)] backdrop-blur-md transition-all duration-300 hover:border-gold/70 hover:shadow-[0_6px_25px_rgba(244,169,59,0.22)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold/30 to-gold/15 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-deep border border-gold/35">
+                  <Sparkles className="text-deep fill-gold/50" size={12} />
+                  All-in-One
                 </span>
-                <span className="text-sand">·</span>
-                <span className="flex items-center gap-1.5 font-medium text-teal">
-                  <Train className="text-gold" size={13} /> Train
+
+                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
+                  <Plane className="text-gold" size={16} /> Flight
                 </span>
-                <span className="text-sand">·</span>
-                <span className="flex items-center gap-1.5 font-medium text-teal">
-                  <Ship className="text-gold" size={13} /> Cruise
+                <span className="text-sand/80 font-light select-none hidden xs:inline">|</span>
+
+                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
+                  <Train className="text-gold" size={16} /> Train
                 </span>
-                <span className="text-sand">·</span>
-                <span className="flex items-center gap-1.5 font-medium text-teal">
-                  <Hotel className="text-gold" size={13} /> Hotels
+                <span className="text-sand/80 font-light select-none hidden xs:inline">|</span>
+
+                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
+                  <Ship className="text-gold" size={16} /> Cruise
                 </span>
-                <span className="text-sand">·</span>
-                <span className="flex items-center gap-1.5 font-medium text-teal">
-                  <Car className="text-gold" size={13} /> Cabs
+                <span className="text-sand/80 font-light select-none hidden sm:inline">|</span>
+
+                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
+                  <Hotel className="text-gold" size={16} /> Hotels
+                </span>
+                <span className="text-sand/80 font-light select-none hidden sm:inline">|</span>
+
+                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
+                  <Car className="text-gold" size={16} /> Cabs
                 </span>
               </div>
             </div>
@@ -116,7 +126,7 @@ export function HeroSection({ destinations = [] }) {
             <img
               alt="A quiet Kerala backwater, framed by coconut palms at golden hour"
               className="hero-photo"
-              fetchPriority="high"
+              fetchpriority="high"
               src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1300&q=90"
             />
             <div aria-label="Signature journey: Slow Mornings, Kerala" className="hero-stamp">

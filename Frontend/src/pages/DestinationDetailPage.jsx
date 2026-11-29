@@ -17,7 +17,8 @@ import {
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { ImageCard } from "../components/ui/ImageCard";
-import { useWishlist } from "../context/WishlistContext";
+import { SarcasticSaveButton } from "../components/ui/SarcasticSaveButton";
+import { SarcasticTooltip } from "../components/ui/SarcasticTooltip";
 import * as destinationsApi from "../services/destinationsApi";
 import { whatsappUrl } from "../data/destinations";
 
@@ -27,9 +28,6 @@ export function DestinationDetailPage() {
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
-
-  const { isSaved, toggleWishlist } = useWishlist();
-  const saved = isSaved(slug);
 
   useEffect(() => {
     async function loadDetail() {
@@ -98,23 +96,20 @@ export function DestinationDetailPage() {
         <img
           alt={`${destination.name}, ${destination.state}`}
           className="destination-hero-image"
-          fetchPriority="high"
+          fetchpriority="high"
           src={destination.image}
         />
         <div className="destination-hero-shade" />
 
         {/* Top Right Save & Share */}
         <div className="absolute right-5 top-20 z-20 flex items-center gap-2 sm:right-6 sm:top-24">
-          <button
-            aria-label={saved ? "Remove from wishlist" : "Save destination"}
-            className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-transform hover:scale-110 ${
-              saved ? "bg-white text-rose-500 shadow-md" : "bg-black/40 text-white hover:bg-black/60"
-            }`}
-            onClick={() => void toggleWishlist(slug, destination)}
-            type="button"
-          >
-            <Heart className={saved ? "fill-rose-500" : ""} size={18} />
-          </button>
+          <SarcasticSaveButton
+            className="h-10 w-10"
+            destination={destination}
+            size={18}
+            slug={slug}
+            tooltipPosition="left"
+          />
 
           <button
             aria-label="Share trip link"
@@ -150,14 +145,16 @@ export function DestinationDetailPage() {
           <p className="mt-4 max-w-xl text-sm leading-7 text-white/80 sm:text-base">{destination.description}</p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a
-              className="button-gold min-h-[48px] w-full justify-center gap-2 px-6 sm:w-auto"
-              href={whatsappUrl(`Hi Yatreo, I'd love to plan a trip to ${destination.name}.`)}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <MessageCircle size={17} /> Plan my {destination.name} trip
-            </a>
+            <SarcasticTooltip tooltipPosition="top">
+              <a
+                className="button-gold min-h-[48px] w-full justify-center gap-2 px-6 sm:w-auto"
+                href={whatsappUrl(`Hi Yatreo, I'd love to plan a trip to ${destination.name}.`)}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <MessageCircle size={17} /> Plan my {destination.name} trip
+              </a>
+            </SarcasticTooltip>
             <a
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/40 px-5 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
               href="#the-journey"
@@ -280,14 +277,16 @@ export function DestinationDetailPage() {
                 Crafted for golden hours, main-character views, and zero stress. 100% tailor-made packages can be customized around your dates!
               </p>
             </div>
-            <a
-              className="button-gold self-start sm:self-auto gap-2 px-5 py-2.5 text-xs font-semibold whitespace-nowrap shadow-sm"
-              href={whatsappUrl(`Hi Yatreo! I love the suggested timeline for ${destination.name}. Could we design a tailor-made package around it?`)}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <MessageCircle size={15} /> Customize This Timeline
-            </a>
+            <SarcasticTooltip tooltipPosition="top">
+              <a
+                className="button-gold self-start sm:self-auto gap-2 px-5 py-2.5 text-xs font-semibold whitespace-nowrap shadow-sm"
+                href={whatsappUrl(`Hi Yatreo! I love the suggested timeline for ${destination.name}. Could we design a tailor-made package around it?`)}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <MessageCircle size={15} /> Customize This Timeline
+              </a>
+            </SarcasticTooltip>
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -338,14 +337,16 @@ export function DestinationDetailPage() {
               Yatreo is a part of Rishav Travels (25+ years trusted). Every stay, driver, meal stop, and scenic diversion is shaped into a tailor-made package built around your pace and budget.
             </p>
           </div>
-          <a
-            className="button-gold w-full justify-center gap-2 self-start px-7 py-3.5 sm:w-auto lg:self-center"
-            href={whatsappUrl(`Hi Yatreo, I'd like a tailor-made package for my upcoming trip to ${destination.name}.`)}
-            rel="noreferrer"
-            target="_blank"
-          >
-            <MessageCircle size={17} /> Get My Tailor-Made Package
-          </a>
+          <SarcasticTooltip tooltipPosition="top">
+            <a
+              className="button-gold w-full justify-center gap-2 self-start px-7 py-3.5 sm:w-auto lg:self-center"
+              href={whatsappUrl(`Hi Yatreo, I'd like a tailor-made package for my upcoming trip to ${destination.name}.`)}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <MessageCircle size={17} /> Get My Tailor-Made Package
+            </a>
+          </SarcasticTooltip>
         </div>
       </section>
 
