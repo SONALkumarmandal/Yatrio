@@ -68,17 +68,18 @@ export function LoginPage() {
     setLoading(true);
 
     try {
+      let authResult;
       if (isRegister) {
-        await register({
+        authResult = await register({
           email: email.trim(),
           username: username.trim(),
           fullName: fullName.trim(),
           password,
         });
       } else {
-        await login(email.trim(), password);
+        authResult = await login(email.trim(), password);
       }
-      navigate(from, { replace: true });
+      navigate(authResult?.user?.role === "admin" ? "/admin" : from, { replace: true });
     } catch (err) {
       const details = err.data?.detail;
       if (isRegister && Array.isArray(details)) {
