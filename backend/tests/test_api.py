@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
 from app.core.config import Settings, settings
 from app.core.database import Base, get_db
@@ -13,8 +14,11 @@ from app.main import app, seed_first_admin_if_missing
 from app.models import Destination, User
 from app.routers.destinations import seed_destinations_if_empty
 
-TEST_DB_URL = "sqlite:///./test_yatrio.db"
-test_engine = create_engine(TEST_DB_URL, connect_args={"check_same_thread": False})
+test_engine = create_engine(
+    "sqlite://",
+    connect_args={"check_same_thread": False},
+    poolclass=StaticPool,
+)
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
 
 

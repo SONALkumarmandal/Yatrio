@@ -1,6 +1,8 @@
 import { demoDb } from "./demoDb";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/+$/, "");
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api")
+  .trim()
+  .replace(/\/+$/, "");
 
 function parseBody(body) {
   if (!body) return {};

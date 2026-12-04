@@ -196,6 +196,9 @@ API docs will be available at:
 
 ## Environment Variables
 
+For the frontend, set `VITE_API_BASE_URL` in Vercel to the deployed FastAPI `/api`
+base URL. Local development can use the default `/api` Vite proxy.
+
 The backend expects the following values in `backend/.env`:
 
 ```env

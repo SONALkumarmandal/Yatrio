@@ -51,6 +51,12 @@ async def lifespan(app: FastAPI):
             if cols and "featured" not in cols:
                 db.execute(text("ALTER TABLE destinations ADD COLUMN featured BOOLEAN DEFAULT 0"))
                 db.commit()
+        elif engine.dialect.name == "postgresql":
+            db.execute(text(
+                "ALTER TABLE destinations "
+                "ADD COLUMN IF NOT EXISTS featured BOOLEAN DEFAULT FALSE"
+            ))
+            db.commit()
         seed_first_admin_if_missing(db)
         seed_destinations_if_empty(db)
     yield
@@ -61,9 +67,10 @@ app = FastAPI(title=settings.APP_NAME, version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
+    allow_origin_regex=r"^https://([a-z0-9-]+\.)*vercel\.app$",
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_headers=["*"],
 )
 
 API_PREFIX = "/api"

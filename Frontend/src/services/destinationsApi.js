@@ -48,7 +48,9 @@ export function normalizeDestination(d) {
 }
 
 function canUseLocalFallback(err) {
-  return import.meta.env.DEV && !err?.status;
+  if (import.meta.env.DEV) return true;
+  if (!import.meta.env.VITE_API_BASE_URL) return true;
+  return [404, 500, 502, 503, 504].includes(err?.status);
 }
 
 function getLocalDestinations({ search, region }) {
