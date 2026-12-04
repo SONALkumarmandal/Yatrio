@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from sqlalchemy import create_engine, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -127,6 +128,41 @@ def test_admin_bootstrap_skips_existing_admin_username(monkeypatch):
 
         db.delete(existing_admin)
         db.commit()
+
+
+def test_admin_bootstrap_handles_concurrent_seed(monkeypatch):
+    email = "race-admin@example.test"
+    username = "race_admin"
+    monkeypatch.setattr(settings, "FIRST_ADMIN_EMAIL", email)
+    monkeypatch.setattr(settings, "FIRST_ADMIN_USERNAME", username)
+    monkeypatch.setattr(settings, "FIRST_ADMIN_PASSWORD", "a-unique-admin-password-long-enough")
+
+    with TestingSessionLocal() as db:
+        original_commit = db.commit
+
+        def competing_seed_commit():
+            db.rollback()
+            db.add(
+                User(
+                    email=email,
+                    username=username,
+                    full_name="Administrator",
+                    hashed_password=hash_password("Existing-Admin-Password-2026!"),
+                    role="admin",
+                )
+            )
+            original_commit()
+            raise IntegrityError("INSERT", {}, Exception("duplicate key"))
+
+        monkeypatch.setattr(db, "commit", competing_seed_commit)
+        seed_first_admin_if_missing(db)
+
+        existing_admin = db.scalar(select(User).where(User.email == email))
+        assert existing_admin is not None
+        assert existing_admin.role == "admin"
+
+        db.delete(existing_admin)
+        original_commit()
 
 
 def test_auth_registration_and_login(client):

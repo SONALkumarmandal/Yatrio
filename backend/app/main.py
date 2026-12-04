@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select, text
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -32,14 +33,36 @@ def seed_first_admin_if_missing(db: Session) -> None:
             raise RuntimeError("FIRST_ADMIN_USERNAME belongs to an existing non-admin user")
         return
 
-    db.add(User(
-        email=email,
-        username=settings.FIRST_ADMIN_USERNAME,
-        full_name="Administrator",
-        hashed_password=hash_password(settings.FIRST_ADMIN_PASSWORD),
-        role="admin",
-    ))
-    db.commit()
+    db.add(
+        User(
+            email=email,
+            username=settings.FIRST_ADMIN_USERNAME,
+            full_name="Administrator",
+            hashed_password=hash_password(settings.FIRST_ADMIN_PASSWORD),
+            role="admin",
+        )
+    )
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+
+        # Another serverless instance may have seeded the same admin after our checks.
+        existing_email_user = db.scalar(select(User).where(User.email == email))
+        if existing_email_user:
+            if existing_email_user.role != "admin":
+                raise RuntimeError("FIRST_ADMIN_EMAIL belongs to an existing non-admin user")
+            return
+
+        existing_username_user = db.scalar(
+            select(User).where(User.username == settings.FIRST_ADMIN_USERNAME)
+        )
+        if existing_username_user:
+            if existing_username_user.role != "admin":
+                raise RuntimeError("FIRST_ADMIN_USERNAME belongs to an existing non-admin user")
+            return
+
+        raise
 
 
 @asynccontextmanager
