@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Calendar,
   Compass,
@@ -23,7 +23,7 @@ import { whatsappUrl } from "../data/destinations";
 export function DashboardPage() {
   const { user, isAdmin, loading: authLoading } = useAuth();
   const { savedDestinations } = useWishlist();
-  const navigate = useNavigate();
+  const { hash } = useLocation();
 
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -33,8 +33,9 @@ export function DashboardPage() {
   const [creating, setCreating] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      navigate("/login", { state: { from: { pathname: "/dashboard" } } });
+    if (authLoading) return;
+    if (!user) {
+      setLoading(false);
       return;
     }
 
@@ -51,10 +52,8 @@ export function DashboardPage() {
       }
     }
 
-    if (user) {
-      loadProjects();
-    }
-  }, [user, authLoading, navigate]);
+    loadProjects();
+  }, [user, authLoading]);
 
   async function handleCreateProject(e) {
     e.preventDefault();
@@ -89,7 +88,14 @@ export function DashboardPage() {
 
   const wishlistDestinations = savedDestinations;
 
-  if (authLoading || (!user && loading)) {
+  useEffect(() => {
+    if (hash !== "#favorites" || authLoading || (user && loading)) return;
+    document.getElementById("favorites")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }, [hash, authLoading, loading, user, wishlistDestinations.length]);
+
+  if (authLoading || (user && loading)) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
         <Compass className="animate-spin text-teal/40" size={32} />
@@ -111,7 +117,7 @@ export function DashboardPage() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display text-2xl font-semibold text-ink">
-                Namaste, {user?.full_name || user?.username}
+                {user ? `Namaste, ${user.full_name || user.username}` : "Your saved favorites"}
               </h1>
               {isAdmin && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-warm/20 px-2.5 py-0.5 text-xs font-semibold text-warm-dark">
@@ -120,7 +126,9 @@ export function DashboardPage() {
               )}
             </div>
             <p className="mt-1 text-xs text-muted">
-              {user?.email} · Member since {new Date(user?.created_at || Date.now()).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
+              {user
+                ? `${user.email} · Member since ${new Date(user.created_at || Date.now()).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}`
+                : "Saved in this browser. Sign in to keep favorites synced to your account."}
             </p>
           </div>
         </div>
@@ -140,19 +148,25 @@ export function DashboardPage() {
               <Shield size={14} /> Open Admin Portal
             </Link>
           )}
-          <button
-            className="button-gold gap-2 px-5 py-2 text-xs font-semibold"
-            onClick={() => setShowModal(true)}
-            type="button"
-          >
-            <Plus size={16} /> New Trip Plan
-          </button>
+          {user ? (
+            <button
+              className="button-gold gap-2 px-5 py-2 text-xs font-semibold"
+              onClick={() => setShowModal(true)}
+              type="button"
+            >
+              <Plus size={16} /> New Trip Plan
+            </button>
+          ) : (
+            <Link className="button-gold gap-2 px-5 py-2 text-xs font-semibold" to="/login">
+              Sign in to sync favorites
+            </Link>
+          )}
         </div>
       </div>
 
       {/* Wishlist Saved Section */}
       {wishlistDestinations.length > 0 && (
-        <div className="mt-10">
+        <div className="mt-10 scroll-mt-24" id="favorites">
           {/* Wishlist Hoarder Witty Banner */}
           <div className="mb-4 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 to-amber-100/40 p-4 px-5">
             <div className="flex items-center gap-3">
@@ -187,7 +201,7 @@ export function DashboardPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Heart className="fill-rose-500 text-rose-500" size={18} />
-              <h2 className="font-display text-xl font-semibold text-ink">Saved Journeys ({wishlistDestinations.length})</h2>
+              <h2 className="font-display text-xl font-semibold text-ink">Saved Favorites ({wishlistDestinations.length})</h2>
             </div>
             <Link className="text-xs font-semibold text-teal hover:underline" to="/destinations">
               Browse More
@@ -213,7 +227,7 @@ export function DashboardPage() {
       )}
 
       {/* Trips & Projects Section */}
-      <div className="mt-10">
+      {user && <div className="mt-10">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-display text-xl font-semibold text-ink">Your Saved Trip Plans</h2>
@@ -281,10 +295,10 @@ export function DashboardPage() {
             </button>
           </div>
         )}
-      </div>
+      </div>}
 
       {/* New Project Modal */}
-      {showModal && (
+      {user && showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm" data-lenis-prevent>
           <div className="max-h-[85vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl bg-white p-6 shadow-xl" data-lenis-prevent>
             <h3 className="font-display text-xl font-semibold text-ink">Create New Trip Plan</h3>

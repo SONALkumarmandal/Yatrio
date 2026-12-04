@@ -86,16 +86,16 @@ export function Header() {
           {/* Wishlist Link */}
           {wishlistCount > 0 && (
             <Link
-              aria-label={`View ${wishlistCount} saved trips`}
+              aria-label={`View ${wishlistCount} saved favorites`}
               className={`relative hidden items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition sm:flex ${
                 isOverlay
                   ? "border-white/25 bg-black/30 text-white backdrop-blur-md hover:border-gold"
                   : "border-sand bg-white/80 text-ink hover:border-rose-300"
               }`}
-              to="/destinations"
+              to="/dashboard#favorites"
             >
               <Heart className="fill-rose-500 text-rose-500" size={13} />
-              <span>{wishlistCount} Saved</span>
+              <span>{wishlistCount} Favorites</span>
             </Link>
           )}
 
@@ -208,9 +208,9 @@ export function Header() {
             </Link>
 
             {wishlistCount > 0 && (
-              <Link className="flex items-center gap-1.5 text-sm font-semibold text-rose-600" onClick={closeMenu} to="/destinations">
+              <Link className="flex items-center gap-1.5 text-sm font-semibold text-rose-600" onClick={closeMenu} to="/dashboard#favorites">
                 <Heart className="fill-rose-500" size={14} />
-                <span>Saved Trips ({wishlistCount})</span>
+                <span>Favorites ({wishlistCount})</span>
               </Link>
             )}
 
