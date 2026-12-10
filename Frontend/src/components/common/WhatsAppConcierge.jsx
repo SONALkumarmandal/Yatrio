@@ -21,14 +21,14 @@ export function WhatsAppConcierge() {
           </span>
 
           <div className="flex flex-col text-left">
-            <span className="text-[10px] font-bold text-ink sm:text-[11px]">Human planner</span>
-            <span className="hidden text-[9px] text-muted sm:inline">Replies in ~4 mins · No bots</span>
+            <span className="text-[10px] font-bold text-ink sm:text-[11px]">Trip Concierge</span>
+            <span className="hidden text-[9px] text-muted sm:inline">Direct on WhatsApp</span>
           </div>
 
           <a
-            aria-label="Chat with a human trip planner on WhatsApp"
+            aria-label="Chat with a trip specialist on WhatsApp"
             className="flex items-center gap-1 rounded-full bg-teal px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-cream transition hover:bg-teal-hover focus:outline-none focus:ring-2 focus:ring-teal sm:gap-1.5 sm:px-3.5 sm:text-xs"
-            href={whatsappUrl("Hi Yatreo! I’m exploring trips on your site and would love to brainstorm with a human planner.")}
+            href={whatsappUrl("Hi Yatreo! I’m exploring trips on your site and would love to plan an itinerary.")}
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -48,7 +48,7 @@ export function WhatsAppConcierge() {
         </div>
       ) : (
         <button
-          aria-label="Open human planner chat"
+          aria-label="Open concierge chat"
           className="group relative flex h-13 w-13 items-center justify-center rounded-full bg-teal text-cream shadow-xl transition-transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-teal/30"
           onClick={() => setMinimized(false)}
           type="button"

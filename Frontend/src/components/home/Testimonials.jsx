@@ -12,7 +12,7 @@ const testimonials = [
     name: "Rohan",
     city: "Mumbai",
     trip: "Big Adventures: Ladakh",
-    quote: "Every detail was thought through. Having a real person to text on WhatsApp made the mountain passes feel completely stress-free.",
+    quote: "Every detail was thought through. Having our trip specialist a quick WhatsApp text away made the mountain passes feel completely stress-free.",
   },
   {
     name: "Meera",
@@ -26,7 +26,7 @@ export function Testimonials() {
   return (
     <section className="section-shell testimonials-section" id="our-stories">
       <SectionHeading
-        description="A few kind words from the road. Real travellers, real human planners, zero hassles."
+        description="Postcards from the road. Thoughtful routes, effortless journeys."
         eyebrow="Postcards from the road"
         title="The best part is the feeling you bring home."
       />

@@ -5,6 +5,64 @@ const STORAGE_KEY = "yatrio_demo_db_destinations";
 const ANALYTICS_KEY = "yatrio_demo_db_analytics";
 const PROJECTS_KEY = "yatrio_demo_db_projects";
 const FAVORITES_KEY = "yatrio_demo_db_favorites";
+const USERS_KEY = "yatrio_demo_db_users";
+
+function getInitialUsers() {
+  return [
+    {
+      id: "demo-admin-id",
+      email: "admin@yatrio.com",
+      username: "admin",
+      full_name: "Demo Admin",
+      role: "admin",
+      status: "active",
+      is_active: true,
+      created_at: new Date(Date.now() - 86400000 * 30).toISOString(),
+      last_login_at: new Date().toISOString(),
+    },
+    {
+      id: "demo-user-id",
+      email: "traveler@yatrio.com",
+      username: "traveler",
+      full_name: "Rahul Sharma",
+      role: "user",
+      status: "active",
+      is_active: true,
+      created_at: new Date(Date.now() - 86400000 * 14).toISOString(),
+      last_login_at: new Date(Date.now() - 86400000 * 1).toISOString(),
+    },
+    {
+      id: "demo-user-2",
+      email: "ananya.verma@example.com",
+      username: "ananyav",
+      full_name: "Ananya Verma",
+      role: "user",
+      status: "active",
+      is_active: true,
+      created_at: new Date(Date.now() - 86400000 * 7).toISOString(),
+      last_login_at: new Date(Date.now() - 86400000 * 2).toISOString(),
+    },
+  ];
+}
+
+export function loadDemoUsers() {
+  try {
+    const raw = localStorage.getItem(USERS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {}
+  const initial = getInitialUsers();
+  saveDemoUsers(initial);
+  return initial;
+}
+
+export function saveDemoUsers(users) {
+  try {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  } catch {}
+}
 
 function getInitialProjects() {
   return [
@@ -315,7 +373,10 @@ export const demoDb = {
   // 7. Get Platform Analytics Overview
   getAnalytics() {
     const list = loadDemoDestinations();
-    const published = list.filter((d) => d.is_published).length;
+    const users = loadDemoUsers();
+    const projects = loadDemoProjects();
+    const published = list.filter((d) => d.is_published !== false).length;
+    const featured = list.filter((d) => Boolean(d.featured)).length;
     const drafts = list.length - published;
 
     const regionsMap = {};
@@ -325,14 +386,49 @@ export const demoDb = {
     });
 
     return {
+      health: { database: "demo", checked_at: new Date().toISOString() },
       total_destinations: list.length,
       published_destinations: published,
       draft_destinations: drafts,
+      featured_destinations: featured,
       total_inquiries: 148 + list.length * 3,
       active_whatsapp_chats: 32,
       confirmed_bookings_month: 27,
-      total_users: 184,
+      total_users: users.length,
+      active_travelers: users.filter((u) => u.status !== "suspended").length,
+      totals: {
+        users: users.length,
+        admins: users.filter((u) => u.role === "admin").length,
+        suspended_users: users.filter((u) => u.status === "suspended").length,
+        projects: projects.length,
+        destinations: list.length,
+        published_destinations: published,
+        featured_destinations: featured,
+      },
       popular_regions: regionsMap,
+      logs: [
+        {
+          id: 1,
+          user_id: "demo-admin-id",
+          action: "admin.destination.update",
+          detail: "Synced destination catalog & media presets",
+          created_at: new Date(Date.now() - 1000 * 60 * 18).toISOString(),
+        },
+        {
+          id: 2,
+          user_id: "demo-user-id",
+          action: "project.create",
+          detail: "Saved Winter Kerala Slow Escape blueprint",
+          created_at: new Date(Date.now() - 1000 * 60 * 95).toISOString(),
+        },
+        {
+          id: 3,
+          user_id: "demo-user-2",
+          action: "auth.login",
+          detail: "Traveler session verified",
+          created_at: new Date(Date.now() - 1000 * 60 * 240).toISOString(),
+        },
+      ],
       generated_at: new Date().toISOString(),
       is_demo_mode: true,
     };
@@ -422,12 +518,27 @@ export const demoDb = {
 
   // 11. Demo Users
   getUsers() {
+    const users = loadDemoUsers();
     return {
-      items: [this.getDemoAdminUser(), this.getDemoTravelerUser()],
-      total: 2,
+      items: users,
+      total: users.length,
       page: 1,
-      page_size: 20,
+      page_size: 50,
     };
+  },
+
+  updateUser(id, data) {
+    const users = loadDemoUsers();
+    const idx = users.findIndex((u) => String(u.id) === String(id));
+    if (idx === -1) throw new Error("User not found");
+    const updated = {
+      ...users[idx],
+      ...data,
+      is_active: data.status ? data.status !== "suspended" : users[idx].is_active,
+    };
+    users[idx] = updated;
+    saveDemoUsers(users);
+    return updated;
   },
 
   // 12. Demo Regions

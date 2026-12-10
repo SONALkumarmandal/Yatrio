@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   CalendarDays,
   Check,
@@ -76,13 +76,22 @@ const VIBES = [
 ];
 
 export function TripPlannerPage() {
+  const [searchParams] = useSearchParams();
+  const serviceParam = searchParams.get("service");
+
   const [selectedVibe, setSelectedVibe] = useState(VIBES[0]);
   const [travelerCount, setTravelerCount] = useState(2);
   const [travelerType, setTravelerType] = useState("Duo / Couple");
   const [budget, setBudget] = useState(32000);
   const [timing, setTiming] = useState("In 1–3 months");
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState(serviceParam ? `Need help with ${serviceParam} booking` : "");
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (serviceParam) {
+      setNotes(`Need help with ${serviceParam} booking`);
+    }
+  }, [serviceParam]);
 
   const durationEst = budget < 20000 ? "4–5 days" : budget < 45000 ? "6–7 days" : "8–10 days";
   const perDayEst = Math.round(budget / (budget < 20000 ? 5 : budget < 45000 ? 6 : 9));
@@ -97,7 +106,7 @@ Timing: ${timing}
 Estimated Duration: ${durationEst}
 ${notes.trim() ? `Special Wishes: "${notes.trim()}"` : ""}
 
-Could you connect me with a human planner on WhatsApp to sketch the route?`;
+Could you help me sketch the route on WhatsApp?`;
 
   function copyBlueprint() {
     navigator.clipboard.writeText(blueprintMessage);
@@ -127,10 +136,10 @@ Could you connect me with a human planner on WhatsApp to sketch the route?`;
         <div className="flex items-center gap-2.5 text-[11px] text-muted">
           <span className="inline-flex items-center gap-1.5 font-semibold text-teal">
             <span className="h-2 w-2 animate-pulse rounded-full bg-lagoon" />
-            Human concierge online
+            Trip studio online
           </span>
           <span className="text-sand">·</span>
-          <span>Zero bots · No logins required</span>
+          <span>Tailored quotes · No logins required</span>
         </div>
       </div>
 
@@ -433,15 +442,15 @@ Could you connect me with a human planner on WhatsApp to sketch the route?`;
             <SarcasticButton
               as="a"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-deep shadow-md transition-all hover:bg-[#ffd07e]"
-              defaultText="Plan with Human on WhatsApp"
+              defaultText="Plan on WhatsApp"
               href={whatsappUrl(blueprintMessage)}
               icon={MessageCircle}
               rel="noreferrer"
               roasts={[
-                "No bots. Real Human Planner ⚡",
+                "1-on-1 Concierge ⚡",
                 "Overthinking won't book flights ✈️",
                 "Group chat delayed? Solo flex! 🏔️",
-                "Replies in ~4 mins on WhatsApp 👋",
+                "Free custom blueprint 👋",
               ]}
               target="_blank"
             />

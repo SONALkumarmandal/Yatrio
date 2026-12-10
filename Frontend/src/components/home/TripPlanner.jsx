@@ -65,9 +65,9 @@ export function TripPlanner({ destinations = [] }) {
       <div aria-live="polite" className="planner-preview flex items-center justify-between text-[11px] text-muted pt-2.5 mt-2.5 border-t border-sand/40">
         <span className="flex items-center gap-1.5 font-medium text-ink">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          1-on-1 human planner chat on WhatsApp
+          1-on-1 WhatsApp planning
         </span>
-        <span className="text-[10px] text-muted hidden sm:inline">Zero bots · Free customized quote</span>
+        <span className="text-[10px] text-muted hidden sm:inline">Tailored routes · Free quote</span>
       </div>
     </form>
   );

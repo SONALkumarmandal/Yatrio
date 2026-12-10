@@ -1,16 +1,25 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { Heart, LogOut, Menu, MessageCircle, Shield, Sparkles, User, X } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Car, Heart, Hotel, LogOut, Menu, MessageCircle, Plane, Shield, Ship, Train, User, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { SarcasticButton } from "../ui/SarcasticButton";
 import { useAuth } from "../../context/AuthContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { whatsappUrl } from "../../data/destinations";
 
+const TRAVEL_SERVICES = [
+  { id: "Flight", label: "Flight", Icon: Plane },
+  { id: "Train", label: "Train", Icon: Train },
+  { id: "Cruise", label: "Cruise", Icon: Ship },
+  { id: "Hotels", label: "Hotels", Icon: Hotel },
+  { id: "Cabs", label: "Cabs", Icon: Car },
+];
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { user, isAdmin, logout } = useAuth();
   const { count: wishlistCount } = useWishlist();
@@ -18,6 +27,7 @@ export function Header() {
   const closeMenu = () => setMenuOpen(false);
   const isDestinationDetail = /^\/destinations\/[^/]+$/.test(pathname.replace(/\/$/, ""));
   const isOverlay = isDestinationDetail && !scrolled && !menuOpen;
+  const activeService = pathname === "/plan" ? searchParams.get("service") : null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -43,14 +53,14 @@ export function Header() {
           : "border-b border-[#e9e1d5]/80 bg-cream/95 backdrop-blur-xl shadow-2xs"
       }`}
     >
-      <div className="mx-auto flex h-[62px] max-w-[1240px] items-center justify-between gap-2 px-4 sm:px-5 lg:px-8">
+      <div className="mx-auto flex h-[62px] max-w-[1380px] items-center justify-between gap-2 px-4 sm:px-5 lg:px-5 xl:px-8">
         <Logo onDark={isOverlay} />
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-3.5 xl:gap-6 lg:flex" aria-label="Main navigation">
           <NavLink
             className={({ isActive }) =>
-              `nav-link ${isOverlay ? "nav-link-overlay" : ""} text-[14px]${isActive ? " active" : ""}`
+              `nav-link ${isOverlay ? "nav-link-overlay" : ""} text-[13px] xl:text-[14px] whitespace-nowrap${isActive ? " active" : ""}`
             }
             to="/destinations"
           >
@@ -58,7 +68,7 @@ export function Header() {
           </NavLink>
           <NavLink
             className={({ isActive }) =>
-              `nav-link ${isOverlay ? "nav-link-overlay" : ""} text-[14px]${isActive ? " active" : ""}`
+              `nav-link ${isOverlay ? "nav-link-overlay" : ""} text-[13px] xl:text-[14px] whitespace-nowrap${isActive ? " active" : ""}`
             }
             to="/packages"
           >
@@ -66,13 +76,13 @@ export function Header() {
           </NavLink>
           <NavLink
             className={({ isActive }) =>
-              `nav-link ${isOverlay ? "nav-link-overlay" : ""} inline-flex items-center gap-1.5 text-[14px]${isActive ? " active" : ""}`
+              `nav-link ${isOverlay ? "nav-link-overlay" : ""} inline-flex items-center gap-1.5 text-[13px] xl:text-[14px] whitespace-nowrap${isActive ? " active" : ""}`
             }
             to="/plan"
           >
             <span>Trip Planner</span>
             <span
-              className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+              className={`hidden xl:inline-block rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                 isOverlay ? "bg-gold text-deep" : "bg-warm/25 text-warm-dark"
               }`}
             >
@@ -81,13 +91,55 @@ export function Header() {
           </NavLink>
         </nav>
 
+        {/* Inline Top Navbar Travel Services Pill: Flight · Train · Cruise · Hotels · Cabs */}
+        <div
+          aria-label="Travel booking services"
+          className={`hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border px-2 py-1 transition-colors ${
+            isOverlay
+              ? "border-white/25 bg-black/30 text-white backdrop-blur-md"
+              : "border-gold/40 bg-white/90 text-ink shadow-2xs"
+          }`}
+        >
+          {TRAVEL_SERVICES.map(({ id, label, Icon }, index) => {
+            const isSelected = activeService === id;
+            return (
+              <div className="flex items-center" key={id}>
+                {index > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className={`mx-0.5 select-none text-[10px] ${isOverlay ? "text-white/25" : "text-sand"}`}
+                  >
+                    ·
+                  </span>
+                )}
+                <Link
+                  className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[11px] font-semibold transition-all whitespace-nowrap ${
+                    isSelected
+                      ? isOverlay
+                        ? "bg-white/20 text-gold"
+                        : "bg-teal/10 text-teal"
+                      : isOverlay
+                      ? "text-white/90 hover:bg-white/15 hover:text-gold"
+                      : "text-teal hover:bg-gold/15 hover:text-ink"
+                  }`}
+                  title={label}
+                  to={`/plan?service=${encodeURIComponent(id)}`}
+                >
+                  <Icon className="text-gold shrink-0" size={12} />
+                  <span>{label}</span>
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+
         {/* Right Action Bar */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 shrink-0">
           {/* Wishlist Link */}
           {wishlistCount > 0 && (
             <Link
               aria-label={`View ${wishlistCount} saved favorites`}
-              className={`relative hidden items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition sm:flex ${
+              className={`relative hidden items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition sm:flex whitespace-nowrap ${
                 isOverlay
                   ? "border-white/25 bg-black/30 text-white backdrop-blur-md hover:border-gold"
                   : "border-sand bg-white/80 text-ink hover:border-rose-300"
@@ -95,14 +147,17 @@ export function Header() {
               to="/dashboard#favorites"
             >
               <Heart className="fill-rose-500 text-rose-500" size={13} />
-              <span>{wishlistCount} Favorites</span>
+              <span>
+                {wishlistCount}
+                <span className="hidden 2xl:inline"> Saved</span>
+              </span>
             </Link>
           )}
 
           {user ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <Link
-                className={`hidden items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors md:flex ${
+                className={`hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors md:flex ${
                   isOverlay
                     ? "border border-white/25 bg-black/30 text-white backdrop-blur-md hover:bg-white/20"
                     : "bg-sand/60 text-ink hover:bg-sand"
@@ -110,7 +165,7 @@ export function Header() {
                 to="/dashboard"
               >
                 <User className={isOverlay ? "text-gold" : "text-teal"} size={14} />
-                <span>{user.full_name || user.username}</span>
+                <span className="max-w-[90px] truncate">{user.full_name || user.username}</span>
               </Link>
 
               {isAdmin && (
@@ -145,7 +200,7 @@ export function Header() {
             </div>
           ) : (
             <Link
-              className={`rounded-full border px-3.5 py-1 text-xs font-medium transition-all ${
+              className={`rounded-full border px-3 py-1 text-xs font-medium transition-all whitespace-nowrap ${
                 isOverlay
                   ? "border-white/40 bg-black/20 text-white backdrop-blur-md hover:bg-white hover:text-teal"
                   : "border-teal/20 text-teal hover:bg-teal hover:text-cream"
@@ -158,7 +213,7 @@ export function Header() {
 
           <SarcasticButton
             as="a"
-            className={`hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider shadow-sm transition-all md:inline-flex ${
+            className={`hidden items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] xl:text-xs font-semibold uppercase tracking-wider shadow-sm transition-all md:inline-flex whitespace-nowrap ${
               isOverlay
                 ? "border border-white/25 bg-teal/90 text-cream backdrop-blur-md hover:bg-teal"
                 : "bg-teal text-cream hover:bg-teal-hover"
@@ -168,10 +223,10 @@ export function Header() {
             icon={MessageCircle}
             rel="noopener noreferrer"
             roasts={[
-              "No Chatbots. Real Human 👋",
+              "Tailored 1-on-1 👋",
               "Free Itinerary. Zero Spam 🛡️",
               "Goa plan ya sach me chalenge? 🏖️",
-              "Say Hi! Replies in ~4 mins ⚡",
+              "Direct Concierge ⚡",
               "Overthinking won't book tickets ✈️",
             ]}
             target="_blank"
@@ -206,6 +261,21 @@ export function Header() {
                 Custom
               </span>
             </Link>
+
+            {/* Mobile All-in-One Travel Services */}
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {TRAVEL_SERVICES.map(({ id, label, Icon }) => (
+                <Link
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-white px-3 py-1.5 text-xs font-semibold text-teal"
+                  key={id}
+                  onClick={closeMenu}
+                  to={`/plan?service=${encodeURIComponent(id)}`}
+                >
+                  <Icon className="text-gold" size={13} />
+                  <span>{label}</span>
+                </Link>
+              ))}
+            </div>
 
             {wishlistCount > 0 && (
               <Link className="flex items-center gap-1.5 text-sm font-semibold text-rose-600" onClick={closeMenu} to="/dashboard#favorites">

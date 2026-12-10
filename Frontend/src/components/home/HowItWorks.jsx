@@ -4,7 +4,7 @@ import { SectionHeading } from "../ui/SectionHeading";
 export function HowItWorks() {
   const steps = [
     { number: "01", title: "Pick a trip", text: "Find a place or a feeling that makes you want to pack a bag.", icon: Compass },
-    { number: "02", title: "Chat with us on WhatsApp", text: "A real person helps turn your ideas into a thoughtful plan.", icon: MessageCircle },
+    { number: "02", title: "Chat with us on WhatsApp", text: "Our travel specialists shape your ideas into a seamless route.", icon: MessageCircle },
     { number: "03", title: "Pack and go", text: "The details are handled. All that’s left is the lovely part.", icon: Plane },
   ];
 

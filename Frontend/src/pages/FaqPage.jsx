@@ -7,7 +7,7 @@ import { whatsappUrl } from "../data/destinations";
 const FAQS = [
   {
     q: "How does booking through WhatsApp work?",
-    a: "It’s as simple as chatting with a well-travelled friend! You share your ideal dates, destinations, or vibe with us on WhatsApp. A dedicated human planner replies with personalized itinerary ideas, stays, and pricing. Once you approve the plan, we lock in your boutique stays and cabs.",
+    a: "It’s as simple as chatting with a well-travelled friend! Share your ideal dates, destinations, or vibe on WhatsApp. A dedicated trip specialist replies with personalized itinerary ideas, stays, and pricing. Once approved, we lock in your stays and cabs.",
   },
   {
     q: "Do I need to create an account or password?",
@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: "What happens if our plans change or flights get delayed?",
-    a: "Your human planner stays in direct WhatsApp contact throughout your trip. If high altitude weather closes a mountain pass or your flight changes, we rearrange hotels and cabs on the fly without leaving you stranded.",
+    a: "Your trip concierge stays in direct WhatsApp contact throughout your journey. If high altitude weather closes a mountain pass or your flight changes, we rearrange hotels and cabs smoothly without leaving you stranded.",
   },
   {
     q: "How do payments work?",

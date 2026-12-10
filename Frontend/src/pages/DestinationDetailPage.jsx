@@ -297,7 +297,7 @@ export function DestinationDetailPage() {
                   {[
                     { title: "Boutique Stays", desc: "Curated heritage, beach chalets or tea estates with daily breakfasts" },
                     { title: "Dedicated Private Cab", desc: "Sanitized AC car with a polite local driver for all pickups & sightseeing" },
-                    { title: "24/7 Human Concierge", desc: "Direct WhatsApp contact with your personal trip planner" },
+                    { title: "24/7 Trip Concierge", desc: "Direct WhatsApp support throughout your journey" },
                     { title: "Zero Stress Timing", desc: "No rushed tourist buses; pause whenever you want scenic photos" },
                   ].map((inc) => (
                     <div key={inc.title} className="rounded-2xl border border-sand/80 bg-white p-4 shadow-xs">
@@ -410,7 +410,7 @@ export function DestinationDetailPage() {
                 target="_blank"
               />
               <p className="mt-2 text-center text-[11px] text-muted">
-                Zero bots · Direct chat with your dedicated human concierge
+                Direct chat · Tailored around your dates
               </p>
             </div>
           </div>

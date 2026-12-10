@@ -71,7 +71,7 @@ export function CuratedSection({ destinations = [] }) {
     <>
       <section className="section-shell" id="discover">
         <SectionHeading
-          description="Six lovely places to start with. And a real person ready to help you find the one you do."
+          description="Six signature journeys to start with — tailored around your dates and pace."
           eyebrow="Stamp your passport"
           linkTo="/destinations"
           title="A little bit of India & beyond."

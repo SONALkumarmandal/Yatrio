@@ -25,7 +25,7 @@ export function ClosingBand() {
             </span>
             <span className="text-sand">·</span>
             <span className="flex items-center gap-1.5">
-              <Heart className="fill-rose-500 text-rose-500" size={14} /> Planned by real humans
+              <Heart className="fill-rose-500 text-rose-500" size={14} /> Handcrafted itineraries
             </span>
           </div>
         </div>

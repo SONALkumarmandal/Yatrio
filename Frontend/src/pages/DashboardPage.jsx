@@ -192,7 +192,7 @@ export function DashboardPage() {
               roasts={[
                 "Vacation days won't spend themselves 🏖️",
                 "Boss approved leaves in parallel universe 🤫",
-                "Chat on WhatsApp · Replies in ~4 mins ⚡",
+                "Direct quote on WhatsApp ⚡",
               ]}
               target="_blank"
             />

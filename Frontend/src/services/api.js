@@ -158,9 +158,24 @@ function handleDemoDbRequest(endpoint, options = {}) {
     return dest;
   }
 
-  // 10. Admin Users
+  // 10. Admin Users & Projects
   if (pathname === "/admin/users" && method === "GET") {
     return demoDb.getUsers();
+  }
+
+  const adminUserMatch = pathname.match(/^\/admin\/users\/([^/]+)$/);
+  if (adminUserMatch && method === "PUT") {
+    const data = parseBody(options.body);
+    return demoDb.updateUser(adminUserMatch[1], data);
+  }
+
+  if (pathname === "/admin/projects" && method === "GET") {
+    return demoDb.getProjects();
+  }
+
+  const adminProjMatch = pathname.match(/^\/admin\/projects\/([^/]+)$/);
+  if (adminProjMatch && method === "DELETE") {
+    return demoDb.deleteProject(adminProjMatch[1]);
   }
 
   // 11. User Favorites

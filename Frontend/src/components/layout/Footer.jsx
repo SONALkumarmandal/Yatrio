@@ -50,8 +50,8 @@ export function Footer() {
             <Logo onDark size="large" />
             <p className="mt-4 max-w-sm text-sm text-cream/75 leading-relaxed">
               {noBsMode
-                ? "Real itineraries crafted by humans who actually traveled there, not hallucinated by an AI bot. Holidays, handled."
-                : "Thoughtfully planned holidays across India and beyond. Real humans, tailored routes, and zero rush."}
+                ? "Itineraries crafted by specialists who actually know the roads. Holidays, handled."
+                : "Thoughtfully planned holidays across India and beyond. Tailored routes, zero rush."}
             </p>
             <p className="mt-2 text-xs font-mono text-warm">yatra (journey) + yatri (traveller)</p>
             <p className="mt-1.5 text-xs text-cream/60">
@@ -65,7 +65,7 @@ export function Footer() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 className="inline-flex items-center gap-2 rounded-full bg-teal px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-cream transition-colors hover:bg-teal-hover"
-                href={whatsappUrl("Hi Yatreo! I’d like to plan a holiday with a human planner.")}
+                href={whatsappUrl("Hi Yatreo! I’d like to plan a holiday.")}
                 rel="noopener noreferrer"
                 target="_blank"
               >

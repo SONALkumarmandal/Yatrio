@@ -4,7 +4,6 @@ import { CuratedSection } from "../components/home/CuratedSection";
 import { HowItWorks } from "../components/home/HowItWorks";
 import { OffersBand } from "../components/home/OffersBand";
 import { Testimonials } from "../components/home/Testimonials";
-import { ClosingBand } from "../components/home/ClosingBand";
 import { WhyYatrio } from "../components/home/WhyYatrio";
 import * as destinationsApi from "../services/destinationsApi";
 
@@ -35,7 +34,6 @@ export function HomePage() {
       <HowItWorks />
       <OffersBand />
       <Testimonials />
-      <ClosingBand />
       <WhyYatrio />
     </div>
   );

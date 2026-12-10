@@ -423,7 +423,7 @@ export function PackagesPage() {
                         "Slack: OOO 🏖️",
                         "Boss won't know 🤫",
                         "Burnout cure 🧘",
-                        "Direct Human ⚡",
+                        "Instant Quote ⚡",
                         "Pack bags! 🧳",
                       ]}
                       target="_blank"
@@ -443,7 +443,7 @@ export function PackagesPage() {
             <ShieldCheck size={14} className="text-teal" /> The Yatreo Standard
           </span>
           <h2 className="mt-3 font-display text-2xl font-semibold text-ink sm:text-3xl">
-            Simple promises. High standards. Zero drama.
+            Simple promises. High standards. No Nautanki.
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-muted">
             Here is our exact priority checklist for every single trip we design:
@@ -457,10 +457,10 @@ export function PackagesPage() {
               Priority #1
             </span>
             <h3 className="mt-3 font-display text-base font-semibold text-ink">
-              Real Human, Zero Bots 💬
+              Direct Concierge 💬
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-muted">
-              You chat directly with a real, well-travelled human planner on WhatsApp. Fast replies in ~4 minutes.
+              Plan directly on WhatsApp with a dedicated specialist who handles every detail end-to-end.
             </p>
           </div>
 

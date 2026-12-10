@@ -31,7 +31,7 @@ Phone: ${phone || "Will chat here on WhatsApp"}`;
           <span className="font-semibold text-teal">Contact Us</span>
         </div>
         <div className="mt-2.5">
-          <Eyebrow>Human Concierge</Eyebrow>
+          <Eyebrow>Direct Concierge</Eyebrow>
         </div>
         <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/5 px-3.5 py-1 text-xs font-semibold text-teal">
           <Sparkles className="text-gold" size={13} />
@@ -65,7 +65,7 @@ Phone: ${phone || "Will chat here on WhatsApp"}`;
             </p>
             <a
               className="button-gold mt-6 inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider"
-              href={whatsappUrl("Hi Yatreo! I’d like to speak with a human trip planner.")}
+              href={whatsappUrl("Hi Yatreo! I’d like to speak with a trip specialist.")}
               rel="noreferrer"
               target="_blank"
             >

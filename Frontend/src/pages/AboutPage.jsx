@@ -132,7 +132,7 @@ export function AboutPage() {
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal/10 text-teal">
             <ShieldCheck size={22} />
           </span>
-          <h3 className="mt-4 font-display text-xl font-semibold text-ink">Human concierge</h3>
+          <h3 className="mt-4 font-display text-xl font-semibold text-ink">Dedicated concierge</h3>
           <p className="mt-2 text-xs leading-relaxed text-muted">
             You always have a dedicated person you can message before your flight, during the journey, or if weather
             changes your mountain pass.

@@ -1,14 +1,11 @@
+import { Link } from "react-router-dom";
 import {
-  Car,
   Check,
   Heart,
-  Hotel,
   MessageCircle,
   Plane,
   ShieldCheck,
-  Ship,
   Sparkles,
-  Train,
 } from "lucide-react";
 import { Eyebrow } from "../ui/Eyebrow";
 import { TripPlanner } from "./TripPlanner";
@@ -82,40 +79,25 @@ export function HeroSection({ destinations = [] }) {
                 <span>your story.</span>
               </h1>
               <p className="hero-description">
-                Holidays, handled. Tell us where you want to go, and a real person plans the rest with you on WhatsApp.
+                Holidays, handled. Tell us where you want to go, and our travel team shapes the rest on WhatsApp.
               </p>
 
-              {/* Travel Components Highlight Note - Option A Premium Glassmorphism Bar */}
-              <div className="mt-2.5 inline-flex w-fit flex-wrap items-center gap-2 sm:gap-2.5 rounded-2xl sm:rounded-full border border-gold/45 bg-white/95 px-3.5 py-2 sm:px-4 sm:py-2 text-xs sm:text-[13px] font-semibold text-ink shadow-[0_4px_20px_rgba(244,169,59,0.14)] backdrop-blur-md transition-all duration-300 hover:border-gold/70 hover:shadow-[0_6px_25px_rgba(244,169,59,0.22)]">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold/30 to-gold/15 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-deep border border-gold/35">
-                  <Sparkles className="text-deep fill-gold/50" size={12} />
-                  All-in-One
+              {/* Heritage Highlight Tag */}
+              <Link
+                className="mt-2 inline-flex w-fit items-center gap-2.5 rounded-full border border-gold/45 bg-white/95 px-4 py-2 text-xs sm:text-[13px] font-semibold text-teal shadow-[0_4px_20px_rgba(244,169,59,0.14)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/75 hover:shadow-[0_6px_25px_rgba(244,169,59,0.24)]"
+                to="/about"
+              >
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-gold/35 to-gold/15 border border-gold/40">
+                  <Plane className="text-deep rotate-45" size={13} />
                 </span>
-
-                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
-                  <Plane className="text-gold" size={16} /> Flight
+                <span className="tracking-tight text-ink">
+                  Flying high since <span className="font-bold text-teal">25+ years</span>
                 </span>
-                <span className="text-sand/80 font-light select-none hidden xs:inline">|</span>
-
-                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
-                  <Train className="text-gold" size={16} /> Train
+                <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-teal/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal">
+                  <Sparkles className="text-gold" size={10} />
+                  Rishav Travels
                 </span>
-                <span className="text-sand/80 font-light select-none hidden xs:inline">|</span>
-
-                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
-                  <Ship className="text-gold" size={16} /> Cruise
-                </span>
-                <span className="text-sand/80 font-light select-none hidden sm:inline">|</span>
-
-                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
-                  <Hotel className="text-gold" size={16} /> Hotels
-                </span>
-                <span className="text-sand/80 font-light select-none hidden sm:inline">|</span>
-
-                <span className="flex items-center gap-1.5 font-medium text-teal hover:text-ink transition-colors">
-                  <Car className="text-gold" size={16} /> Cabs
-                </span>
-              </div>
+              </Link>
             </div>
 
             <div className="mt-4">
@@ -144,7 +126,7 @@ export function HeroSection({ destinations = [] }) {
 
       <section aria-label="What makes Yatrio different" className="trust-bar">
         <div className="mx-auto grid max-w-[1240px] gap-5 px-5 py-6 sm:px-8 lg:grid-cols-4 lg:py-7">
-          <TrustItem icon={MessageCircle} title="A real person on WhatsApp" />
+          <TrustItem icon={MessageCircle} title="Dedicated 1-on-1 planning" />
           <TrustItem icon={Check} title="No hidden fees only, not ever" />
           <TrustItem icon={Heart} title="Plans built around you" />
           <TrustItem icon={ShieldCheck} title="Support before and during your trip" />

@@ -7,8 +7,8 @@ export function WhyYatrio() {
     {
       icon: Heart,
       priority: "#1",
-      title: "Real Human, No Bots",
-      text: "A real, well-travelled human planner on WhatsApp who listens and replies in ~4 mins.",
+      title: "1-on-1 Concierge",
+      text: "Direct planning with a dedicated specialist on WhatsApp from takeoff to return.",
     },
     {
       icon: Leaf,
@@ -30,7 +30,7 @@ export function WhyYatrio() {
         <div className="max-w-[510px]">
           <Eyebrow light>The Yatreo Standard</Eyebrow>
           <h2 className="mt-3 font-display text-[1.75rem] font-semibold leading-tight text-white sm:text-[2.4rem] lg:text-[2.7rem]">
-            Simple promises. High standards. Zero drama.
+            Simple promises. High standards. No Nautanki.
           </h2>
           <p className="mt-3 max-w-md text-sm leading-7 text-white/70 sm:mt-4 sm:text-base">
             Backed by 25+ years of Rishav Travels. No fuss, no hidden surcharges — just genuine care for how you travel.
