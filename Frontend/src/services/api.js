@@ -216,6 +216,13 @@ function handleDemoDbRequest(endpoint, options = {}) {
 
 export async function request(endpoint, options = {}) {
   const token = localStorage.getItem("yatrio_token");
+  const isDemoSession = import.meta.env.DEV && token?.startsWith("demo-token-");
+  const isAuthAttempt = endpoint.startsWith("/auth/login") || endpoint.startsWith("/auth/register");
+
+  if (isDemoSession && !isAuthAttempt) {
+    return handleDemoDbRequest(endpoint, options);
+  }
+
   const headers = {
     ...options.headers,
   };

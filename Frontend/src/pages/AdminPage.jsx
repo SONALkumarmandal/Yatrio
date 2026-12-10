@@ -120,10 +120,10 @@ export function AdminPage() {
   }, []);
 
   useEffect(() => {
-    if (isAdmin) {
+    if (!authLoading && isAdmin) {
       loadData();
     }
-  }, [isAdmin, loadData]);
+  }, [authLoading, isAdmin, loadData]);
 
   // Destination handlers
   function openCreateDrawer() {
