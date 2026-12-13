@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { SarcasticButton } from "../components/ui/SarcasticButton";
+import { SarcasticSaveButton } from "../components/ui/SarcasticSaveButton";
 import { whatsappUrl } from "../data/destinations";
 
 const PACKAGES = [
@@ -313,13 +314,32 @@ export function PackagesPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-black/20" />
 
-                <span className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-teal shadow-sm">
-                  {pkg.badge}
-                </span>
+                <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5 pr-12">
+                  <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-teal shadow-sm">
+                    {pkg.badge}
+                  </span>
+                  <span className="rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-mono font-semibold text-warm backdrop-blur-md">
+                    {pkg.code}
+                  </span>
+                </div>
 
-                <span className="absolute right-3.5 top-3.5 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] font-mono font-semibold text-warm backdrop-blur-md">
-                  {pkg.code}
-                </span>
+                <div className="absolute right-3.5 top-3.5 z-20">
+                  <SarcasticSaveButton
+                    className="h-8 min-w-8"
+                    destination={{
+                      slug: pkg.slug,
+                      name: pkg.destinationKey,
+                      title: pkg.title,
+                      state: pkg.region,
+                      region: pkg.region,
+                      image: pkg.image,
+                      price: "Custom quote",
+                      duration: pkg.duration,
+                    }}
+                    size={16}
+                    slug={pkg.slug}
+                  />
+                </div>
 
                 <div className="absolute bottom-3 left-3.5 right-3.5 text-cream">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-warm">{pkg.region}</span>

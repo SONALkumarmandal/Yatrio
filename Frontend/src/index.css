@@ -61,7 +61,7 @@ html.lenis, html.lenis body {
   }
 }
 
-/* Default Site Zoom (115% on Desktop only; native 100% on Tablet & Mobile) */
+/* Native 100% scaling across all viewports */
 html {
   zoom: 1;
   overflow-x: clip;
@@ -69,16 +69,6 @@ html {
 
 .site-shell {
   min-height: 100dvh;
-}
-
-@media (min-width: 1025px) {
-  html {
-    zoom: 1.15;
-  }
-
-  .site-shell {
-    min-height: calc(100dvh / 1.15);
-  }
 }
 
 /* Hide scrollbars while preserving horizontal touch scrolling */

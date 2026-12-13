@@ -18,7 +18,7 @@ const testimonials = [
     name: "Meera",
     city: "Pune",
     trip: "Heritage Trails: Rajasthan",
-    quote: "We found the little quiet havelis we would have missed on our own. Planning with Yatrio felt as delightful as the holiday itself.",
+    quote: "We found the little quiet havelis we would have missed on our own. Planning with Yatreo felt as delightful as the holiday itself.",
   },
 ];
 

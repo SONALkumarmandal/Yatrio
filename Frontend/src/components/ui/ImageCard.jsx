@@ -2,8 +2,8 @@ import { ArrowUpRight, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SarcasticSaveButton } from "./SarcasticSaveButton";
 
-export function ImageCard({ destination, className = "" }) {
-  const { slug, name, state, image, price, duration, label, rating, highlights } = destination;
+export function ImageCard({ destination, className = "", showRegion = false }) {
+  const { slug, name, state, region, image, price, duration, label, rating, highlights } = destination;
   const isFeatured = className.includes("destination-tile-featured");
 
   return (
@@ -26,7 +26,12 @@ export function ImageCard({ destination, className = "" }) {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-black/25" />
 
         {/* Badges */}
-        <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5">
+        <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5 pr-12">
+          {showRegion && region && (
+            <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal shadow-sm backdrop-blur-md">
+              {region}
+            </span>
+          )}
           {label && (
             <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-semibold tracking-wide text-teal shadow-sm backdrop-blur-md">
               {label}
@@ -75,9 +80,15 @@ export function ImageCard({ destination, className = "" }) {
           <p className="font-serif text-lg font-semibold text-ink">{price}</p>
         </div>
         <div className="text-right">
-          <span className="text-xs text-muted">{duration}</span>
+          <div className="flex items-center justify-end gap-1.5 text-xs text-muted">
+            <span className="inline-flex items-center gap-0.5 font-semibold text-ink">
+              <Star className="fill-gold text-gold" size={11} /> {rating || "4.9"}
+            </span>
+            <span>·</span>
+            <span>{duration}</span>
+          </div>
           <Link
-            className="flex items-center justify-end gap-1 text-xs font-semibold text-teal hover:text-teal-hover"
+            className="mt-0.5 flex items-center justify-end gap-1 text-xs font-semibold text-teal hover:text-teal-hover"
             to={`/destinations/${slug}`}
           >
             <span>View trip</span>

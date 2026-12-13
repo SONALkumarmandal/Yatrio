@@ -60,6 +60,7 @@ export function DestinationDetailPage() {
         setLoading(false);
       }
     }
+    setActiveDay(0);
     loadDetail();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [slug]);
@@ -103,8 +104,9 @@ export function DestinationDetailPage() {
     );
   }
 
-  // Interactive day-by-day itinerary data
-  const daysData = [
+  // Use Admin-configured destination timeline if available, else curated defaults
+  const dayIcons = [Coffee, Camera, Moon, Sparkles];
+  const defaultDaysData = [
     {
       title: "Touchdown & Settle In",
       tag: "Day 01 · Welcome Tea & Golden Hour",
@@ -138,6 +140,20 @@ export function DestinationDetailPage() {
       tips: "Driver assists with bags and transit comfortably in time.",
     },
   ];
+
+  const daysData =
+    Array.isArray(destination.timeline) && destination.timeline.length > 0
+      ? destination.timeline.map((step, idx) => ({
+          title: step.title || `Day ${idx + 1}`,
+          tag: `Day ${String(step.day || idx + 1).padStart(2, "0")} · Custom Flow`,
+          icon: dayIcons[idx % dayIcons.length],
+          vibe: "Tailored Sequence",
+          summary: step.vibe || step.summary || "Curated local stops and unhurried exploration.",
+          tips: "100% flexible — adjust timings live with your concierge.",
+        }))
+      : defaultDaysData;
+
+  const safeDayIndex = activeDay < daysData.length ? activeDay : 0;
 
   return (
     <div className="bg-cream/40">
@@ -441,14 +457,41 @@ export function DestinationDetailPage() {
             />
           </div>
 
+          {/* Secondary Gallery (when configured in Admin) */}
+          {Array.isArray(destination.gallery) && destination.gallery.length > 0 && (
+            <div className="mb-8">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-teal">
+                  Visual Postcards
+                </span>
+                <span className="text-[11px] text-muted">{destination.gallery.length} photos</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {destination.gallery.map((url, idx) => (
+                  <div
+                    className="aspect-[16/10] overflow-hidden rounded-2xl border border-sand bg-sand/30"
+                    key={idx}
+                  >
+                    <img
+                      alt={`${destination.name} view ${idx + 1}`}
+                      className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                      loading="lazy"
+                      src={url}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Interactive Day Tabs */}
           <div className="mt-6 flex gap-2 overflow-x-auto pb-2 scrollbar-none">
             {daysData.map((d, index) => {
               const IconComp = d.icon;
-              const isSelected = activeDay === index;
+              const isSelected = safeDayIndex === index;
               return (
                 <button
-                  key={d.tag}
+                  key={`${d.tag}-${index}`}
                   className={`flex shrink-0 items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-semibold transition-all ${
                     isSelected
                       ? "border-teal bg-teal text-white shadow-sm"
@@ -467,16 +510,16 @@ export function DestinationDetailPage() {
           {/* Active Day Detail Card */}
           <div className="mt-4 rounded-3xl border border-sand bg-white p-6 shadow-xs animate-in fade-in duration-200">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold text-teal">{daysData[activeDay].tag}</span>
+              <span className="font-mono text-xs font-bold text-teal">{daysData[safeDayIndex].tag}</span>
               <span className="rounded-full bg-amber-100/70 px-3 py-0.5 text-[11px] font-semibold text-amber-900">
-                Vibe: {daysData[activeDay].vibe}
+                Vibe: {daysData[safeDayIndex].vibe}
               </span>
             </div>
-            <h3 className="mt-3 font-display text-xl font-semibold text-ink">{daysData[activeDay].title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink/80">{daysData[activeDay].summary}</p>
+            <h3 className="mt-3 font-display text-xl font-semibold text-ink">{daysData[safeDayIndex].title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink/80">{daysData[safeDayIndex].summary}</p>
             <div className="mt-4 flex items-center gap-2 rounded-xl bg-teal/5 p-3 text-xs text-teal font-medium">
               <Sparkles className="text-gold shrink-0" size={14} />
-              <span>{daysData[activeDay].tips}</span>
+              <span>{daysData[safeDayIndex].tips}</span>
             </div>
           </div>
         </div>

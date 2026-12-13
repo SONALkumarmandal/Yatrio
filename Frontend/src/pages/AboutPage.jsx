@@ -41,17 +41,17 @@ export function AboutPage() {
         <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
           Yatreo is a part of <strong>Rishav Travels</strong>, combining 25+ years of verified on-ground travel expertise
           with a modern, slow-travel philosophy. We believe holiday planning shouldn’t feel like taking a second job.
-          Instead of cookie-cutter algorithms and hidden fees, Yatreo connects you directly with a well-travelled friend over
+          Instead of cookie-cutter algorithms and hidden fees, Yatreo connects you directly with dedicated travel specialists over
           WhatsApp to design 100% tailor-made packages.
         </p>
       </div>
 
-      {/* Brand Identity Showcase Card */}
+      {/* Brand Showcase Card */}
       <div className="mt-7 overflow-hidden rounded-3xl border border-teal/20 bg-[#0F5C5E] p-5 text-cream shadow-xl sm:p-10">
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div>
             <span className="inline-block rounded-full bg-warm px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink">
-              Confirmed Brand Identity
+              Holidays, Handled
             </span>
             <div className="mt-6 flex items-center gap-3 sm:gap-4">
               <YatreoMark onDark size={50} />
@@ -60,44 +60,40 @@ export function AboutPage() {
             <h2 className="mt-6 font-display text-2xl font-medium sm:text-3xl text-cream">
               Every yatra, your story.
             </h2>
-            <p className="mt-2 text-sm text-warm font-semibold tracking-wider">Holidays, handled.</p>
+            <p className="mt-2 text-sm text-warm font-semibold tracking-wider">Slow travel, tailored end-to-end.</p>
 
             <p className="mt-4 text-xs leading-relaxed text-cream/75">
-              The Fork with a plane represents every crossroad in your travels — guided by the runway of thoughtful
-              planning, taking off toward sunsets over water.
+              Our emblem — a crossroads converging into a paper plane — represents every journey planned around your pace,
+              taking off toward sunsets over water.
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md sm:p-6">
-            <h3 className="font-display text-lg font-semibold text-cream">What is confirmed</h3>
+            <h3 className="font-display text-lg font-semibold text-cream">The Yatreo Promise</h3>
             <div className="mt-4 space-y-3 text-xs text-cream/80">
               <div className="flex flex-col gap-0.5 border-b border-white/10 pb-2 sm:flex-row sm:justify-between sm:gap-4">
-                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Name</span>
+                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Origin</span>
                 <span className="font-semibold text-cream sm:text-right">Yatreo, from yatra + yatri</span>
               </div>
               <div className="flex flex-col gap-0.5 border-b border-white/10 pb-2 sm:flex-row sm:justify-between sm:gap-4">
-                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Logo</span>
-                <span className="font-semibold text-cream sm:text-right">The Fork, with a plane</span>
-              </div>
-              <div className="flex flex-col gap-0.5 border-b border-white/10 pb-2 sm:flex-row sm:justify-between sm:gap-4">
-                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Palette</span>
-                <span className="font-semibold text-cream sm:text-right">Palette A · Sunrise Over Water</span>
-              </div>
-              <div className="flex flex-col gap-0.5 border-b border-white/10 pb-2 sm:flex-row sm:justify-between sm:gap-4">
-                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Typography</span>
-                <span className="font-semibold text-cream sm:text-right">Fraunces · Hind · Yatra One</span>
-              </div>
-              <div className="flex flex-col gap-0.5 border-b border-white/10 pb-2 sm:flex-row sm:justify-between sm:gap-4">
-                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Parent Company</span>
+                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Parent Legacy</span>
                 <span className="font-semibold text-warm sm:text-right">Rishav Travels (25+ years)</span>
               </div>
               <div className="flex flex-col gap-0.5 border-b border-white/10 pb-2 sm:flex-row sm:justify-between sm:gap-4">
-                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Brand Voice</span>
-                <span className="font-semibold text-cream sm:text-right">A well-travelled friend</span>
+                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Itineraries</span>
+                <span className="font-semibold text-cream sm:text-right">100% Tailor-made · Zero rush</span>
+              </div>
+              <div className="flex flex-col gap-0.5 border-b border-white/10 pb-2 sm:flex-row sm:justify-between sm:gap-4">
+                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Transparency</span>
+                <span className="font-semibold text-cream sm:text-right">No hidden fees, ever</span>
+              </div>
+              <div className="flex flex-col gap-0.5 border-b border-white/10 pb-2 sm:flex-row sm:justify-between sm:gap-4">
+                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Booking</span>
+                <span className="font-semibold text-warm sm:text-right">Direct on WhatsApp · Optional Travel Passport</span>
               </div>
               <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
-                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Booking</span>
-                <span className="font-semibold text-warm sm:text-right">Through WhatsApp, no accounts</span>
+                <span className="text-cream/50 uppercase tracking-wider text-[10px]">Helpline</span>
+                <span className="font-semibold text-cream sm:text-right">+91 97119 27358 · +918076565415</span>
               </div>
             </div>
           </div>

@@ -212,6 +212,7 @@ function CursorSprite({ mode }) {
 export function PlaneCursor() {
   const cursorRef = useRef(null);
   const planeRef = useRef(null);
+  const badgeRef = useRef(null);
   const canvasRef = useRef(null);
 
   const pos = useRef({ x: -100, y: -100 });
@@ -221,6 +222,7 @@ export function PlaneCursor() {
   const targetAngle = useRef(45);
   const tilt = useRef(0);
   const isHovering = useRef(false);
+  const isActionButton = useRef(false);
   const isMouseDown = useRef(false);
   const isVisible = useRef(false);
   const modeRef = useRef("plane");
@@ -251,16 +253,26 @@ export function PlaneCursor() {
       isVisible.current = true;
 
       const targetEl = e.target;
-      const isClickable = Boolean(
-        targetEl.closest("a") ||
-          targetEl.closest("button") ||
-          targetEl.closest('input[type="button"]') ||
+      const isActionBtn = Boolean(
+        targetEl.closest("button") ||
           targetEl.closest('input[type="submit"]') ||
+          targetEl.closest('input[type="button"]') ||
           targetEl.closest('[role="button"]') ||
-          targetEl.closest(".clickable") ||
-          targetEl.closest(".filter-chip") ||
-          targetEl.closest(".destination-card")
+          targetEl.closest("a.button-gold") ||
+          targetEl.closest("a.button-teal") ||
+          targetEl.closest("a.boarding-pass-book") ||
+          targetEl.closest('a[href*="wa.me"]') ||
+          targetEl.closest("[data-action-button]")
       );
+      const isClickable =
+        isActionBtn ||
+        Boolean(
+          targetEl.closest("a") ||
+            targetEl.closest(".clickable") ||
+            targetEl.closest(".filter-chip") ||
+            targetEl.closest(".destination-card")
+        );
+      isActionButton.current = isActionBtn;
       isHovering.current = isClickable;
 
       const detected = detectCursorMode(targetEl);
@@ -375,6 +387,20 @@ export function PlaneCursor() {
         }
       }
 
+      if (badgeRef.current) {
+        const showBadge = isVisible.current && pos.current.x >= 0 && isActionButton.current;
+        if (showBadge) {
+          const nearRight = pos.current.x > (window.innerWidth || 1200) - 135;
+          badgeRef.current.style.opacity = "1";
+          badgeRef.current.style.transform = nearRight
+            ? "translate3d(-118%, 0, 0) scale(1)"
+            : "translate3d(0, 0, 0) scale(1)";
+        } else {
+          badgeRef.current.style.opacity = "0";
+          badgeRef.current.style.transform = "scale(0.88)";
+        }
+      }
+
       if (ctx && canvas) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -457,6 +483,19 @@ export function PlaneCursor() {
               boxShadow: "0 0 6px #F4A93B",
             }}
           />
+        </div>
+
+        {/* Action Button Mini Chat Pill ("Click Karo Yrr") */}
+        <div
+          className="pointer-events-none absolute left-5 top-4 flex items-center gap-1 whitespace-nowrap rounded-full border border-gold/60 bg-deep/95 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-cream shadow-[0_6px_16px_rgba(17,42,45,0.28)] backdrop-blur-sm transition-all duration-150"
+          ref={badgeRef}
+          style={{
+            opacity: 0,
+            transform: "scale(0.88)",
+          }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+          <span>Click Karo Yrr</span>
         </div>
       </div>
     </>

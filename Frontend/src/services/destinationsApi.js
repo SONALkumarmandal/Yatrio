@@ -44,6 +44,9 @@ export function normalizeDestination(d) {
     bestFor: d.best_for || d.bestFor || "Relaxation & culture",
     rating: d.rating || "4.9",
     isPublished: d.is_published ?? true,
+    featured: Boolean(d.featured),
+    gallery: Array.isArray(d.gallery) ? d.gallery : [],
+    timeline: Array.isArray(d.timeline) ? d.timeline : [],
   };
 }
 

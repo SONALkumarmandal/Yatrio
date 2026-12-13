@@ -124,7 +124,7 @@ export function HeroSection({ destinations = [] }) {
         <WaveDivider />
       </section>
 
-      <section aria-label="What makes Yatrio different" className="trust-bar">
+      <section aria-label="What makes Yatreo different" className="trust-bar">
         <div className="mx-auto grid max-w-[1240px] gap-5 px-5 py-6 sm:px-8 lg:grid-cols-4 lg:py-7">
           <TrustItem icon={MessageCircle} title="Dedicated 1-on-1 planning" />
           <TrustItem icon={Check} title="No hidden fees only, not ever" />

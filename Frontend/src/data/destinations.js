@@ -225,4 +225,4 @@ export const destinations = [
 export const regions = ["All regions", "North", "South", "West", "East", "Islands", "Beyond"];
 
 export const whatsappUrl = (message) =>
-  `https://wa.me/?text=${encodeURIComponent(message)}`;
+  `https://wa.me/919711927358?text=${encodeURIComponent(message)}`;
