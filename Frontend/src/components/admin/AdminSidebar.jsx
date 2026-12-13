@@ -6,6 +6,7 @@ import {
   LogOut,
   MapPin,
   RefreshCw,
+  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -14,6 +15,7 @@ import { YatreoMark } from "../layout/Logo";
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "destinations", label: "Destinations", icon: MapPin, badgeKey: "destinations" },
+  { id: "roasts", label: "Hover Buttons", icon: Sparkles },
   { id: "projects", label: "Trip Plans", icon: Briefcase, badgeKey: "projects" },
   { id: "users", label: "Users & Roles", icon: Users, badgeKey: "users" },
 ];

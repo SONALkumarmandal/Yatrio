@@ -32,6 +32,7 @@ const VIBES = [
     desc: "Backwaters & tea estates",
     match: "Kerala · Coorg",
     code: "COK",
+    cursor: "cruise",
   },
   {
     id: "mountains",
@@ -40,6 +41,7 @@ const VIBES = [
     desc: "Crisp peaks & starry skies",
     match: "Ladakh · Spiti",
     code: "IXL",
+    cursor: "mountain",
   },
   {
     id: "heritage",
@@ -48,6 +50,7 @@ const VIBES = [
     desc: "Palaces & desert sunsets",
     match: "Rajasthan · Hampi",
     code: "JAI",
+    cursor: "hotel",
   },
   {
     id: "coast",
@@ -56,6 +59,7 @@ const VIBES = [
     desc: "Hidden bays & golden swims",
     match: "South Goa · Gokarna",
     code: "GOI",
+    cursor: "cruise",
   },
   {
     id: "retreat",
@@ -64,6 +68,7 @@ const VIBES = [
     desc: "Orchards & wood cabins",
     match: "Jibhi · Tirthan",
     code: "KUU",
+    cursor: "cab",
   },
   {
     id: "beyond",
@@ -72,6 +77,7 @@ const VIBES = [
     desc: "Tropical terraces & seas",
     match: "Bali · Sri Lanka",
     code: "DPS",
+    cursor: "plane",
   },
 ];
 
@@ -168,6 +174,7 @@ Could you help me sketch the route on WhatsApp?`;
                         ? "border-teal bg-teal/[0.05] ring-1 ring-teal/30 shadow-2xs"
                         : "border-sand/70 bg-cream/25 hover:border-teal/40 hover:bg-white"
                     }`}
+                    data-cursor={vibe.cursor}
                     key={vibe.id}
                     onClick={() => setSelectedVibe(vibe)}
                     type="button"
@@ -445,13 +452,8 @@ Could you help me sketch the route on WhatsApp?`;
               defaultText="Plan on WhatsApp"
               href={whatsappUrl(blueprintMessage)}
               icon={MessageCircle}
+              placementKey="trip_planner"
               rel="noreferrer"
-              roasts={[
-                "1-on-1 Concierge ⚡",
-                "Overthinking won't book flights ✈️",
-                "Group chat delayed? Solo flex! 🏔️",
-                "Free custom blueprint 👋",
-              ]}
               target="_blank"
             />
 

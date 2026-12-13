@@ -404,12 +404,8 @@ export function DashboardPage() {
                     `Hi Yatreo! I have ${wishlistDestinations[0]?.name || "my saved trip"} in my wishlist. Let's turn it into a real trip!`
                   )}
                   icon={MessageCircle}
+                  placementKey="dashboard_wishlist"
                   rel="noreferrer"
-                  roasts={[
-                    "Leaves won't spend themselves 🏖️",
-                    "Boss won't even notice 🤫",
-                    "Instant WhatsApp quote ⚡",
-                  ]}
                   target="_blank"
                 />
               </div>
@@ -622,12 +618,8 @@ export function DashboardPage() {
                           }.`
                         )}
                         icon={MessageCircle}
+                        placementKey="dashboard_ticket"
                         rel="noreferrer"
-                        roasts={[
-                          "No more 'Goa cancel' 💀",
-                          "Instant Quote ⚡",
-                          "Pack bags bestie! 🧳",
-                        ]}
                         target="_blank"
                       />
                     </div>

@@ -1,24 +1,23 @@
-import { useState, useRef } from "react";
-
-const DEFAULT_ROASTS = [
-  "Still thinking? 😉",
-  "Mountains calling 🏔️",
-  "Annual leaves bache hain? 🏖️",
-  "Overthinking won't book ✈️",
-  "Click already! 🎒",
-  "Bas ek click door sukoon ✨",
-];
+import { useEffect, useState, useRef } from "react";
+import {
+  ROASTS_UPDATED_EVENT,
+  getDestinationRoasts,
+  getGlobalRoastLines,
+} from "../../services/roastStore";
 
 /**
  * SarcasticButton
  * When hovered repeatedly, the button text ITSELF changes dynamically to witty travel punchlines
  * without changing the size of the button or cutting off text.
+ * Supports live Admin CRUD updates via placementKey or destinationSlug.
  */
 export function SarcasticButton({
   as: Component = "button",
   defaultText,
   icon: Icon,
-  roasts = DEFAULT_ROASTS,
+  roasts: explicitRoasts,
+  placementKey,
+  destinationSlug,
   className = "",
   onClick,
   showCountBadge = false,
@@ -26,7 +25,24 @@ export function SarcasticButton({
 }) {
   const [hoverCount, setHoverCount] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [, setRevision] = useState(0);
   const timeoutRef = useRef(null);
+
+  useEffect(() => {
+    const onUpdated = () => setRevision((r) => r + 1);
+    window.addEventListener(ROASTS_UPDATED_EVENT, onUpdated);
+    return () => window.removeEventListener(ROASTS_UPDATED_EVENT, onUpdated);
+  }, []);
+
+  const resolvedRoasts = destinationSlug
+    ? getDestinationRoasts(destinationSlug).cta
+    : placementKey
+    ? getGlobalRoastLines(placementKey)
+    : explicitRoasts && explicitRoasts.length > 0
+    ? explicitRoasts
+    : getGlobalRoastLines("default_cta");
+
+  const activeList = resolvedRoasts.length > 0 ? resolvedRoasts : [defaultText];
 
   const handleMouseEnter = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -42,8 +58,8 @@ export function SarcasticButton({
   };
 
   const hasSarcasm = isHovered && hoverCount >= 2;
-  const sarcasticIndex = (hoverCount - 2) % roasts.length;
-  const displayText = hasSarcasm ? roasts[sarcasticIndex] : defaultText;
+  const sarcasticIndex = (hoverCount - 2) % activeList.length;
+  const displayText = hasSarcasm ? activeList[sarcasticIndex] : defaultText;
 
   return (
     <Component

@@ -22,23 +22,14 @@ export function NotFoundPage() {
           as={Link}
           className="button-teal px-5 py-2.5 text-xs font-semibold"
           defaultText="Take me back to safety 🏠"
-          roasts={[
-            "Are you sure? It's peaceful here 🌲",
-            "Real journeys start from getting lost 🧭",
-            "One more hover & we book your flight ✈️",
-            "Okay fine, heading back home! 🏠",
-          ]}
+          placementKey="not_found_home"
           to="/"
         />
         <SarcasticButton
           as={Link}
           className="button-gold px-5 py-2.5 text-xs font-semibold"
           defaultText="Explore Real Destinations ✨"
-          roasts={[
-            "Mountains over error pages 🏔️",
-            "Goa is better than 404 screens 🏖️",
-            "Let's find a quiet backwater 🛶",
-          ]}
+          placementKey="not_found_explore"
           to="/destinations"
         />
       </div>

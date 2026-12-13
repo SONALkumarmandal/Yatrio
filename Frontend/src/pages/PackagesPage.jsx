@@ -418,14 +418,8 @@ export function PackagesPage() {
                       defaultText="Scene Banao 🚀"
                       href={whatsappUrl(`Hi Yatreo! Mujhe "${pkg.title}" (${pkg.code}) ka scene banana hai! Can you share custom itinerary & quote?`)}
                       icon={MessageCircle}
+                      placementKey="packages_card"
                       rel="noreferrer"
-                      roasts={[
-                        "Slack: OOO 🏖️",
-                        "Boss won't know 🤫",
-                        "Burnout cure 🧘",
-                        "Instant Quote ⚡",
-                        "Pack bags! 🧳",
-                      ]}
                       target="_blank"
                     />
                   </div>

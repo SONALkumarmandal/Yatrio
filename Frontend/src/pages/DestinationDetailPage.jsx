@@ -27,7 +27,6 @@ import { SectionHeading } from "../components/ui/SectionHeading";
 import { ImageCard } from "../components/ui/ImageCard";
 import { SarcasticSaveButton } from "../components/ui/SarcasticSaveButton";
 import { SarcasticButton } from "../components/ui/SarcasticButton";
-import { getDestinationCtaRoasts } from "../data/destinationRoasts";
 import * as destinationsApi from "../services/destinationsApi";
 import { whatsappUrl } from "../data/destinations";
 
@@ -199,10 +198,10 @@ export function DestinationDetailPage() {
               as="a"
               className="button-gold min-h-[48px] w-full justify-center px-6 sm:w-auto font-semibold shadow-lg"
               defaultText={`Plan my ${destination.name} trip`}
+              destinationSlug={slug}
               href={whatsappUrl(`Hi Yatreo, I'd love to plan a tailored trip to ${destination.name}.`)}
               icon={MessageCircle}
               rel="noreferrer"
-              roasts={getDestinationCtaRoasts(slug)}
               target="_blank"
             />
             <a
@@ -386,6 +385,7 @@ export function DestinationDetailPage() {
                         ? "bg-gold text-deep font-bold shadow-xs"
                         : "border border-sand bg-white text-muted hover:text-ink"
                     }`}
+                    data-cursor="hotel"
                     onClick={() => setStayPreference(pref)}
                     type="button"
                   >
@@ -401,12 +401,12 @@ export function DestinationDetailPage() {
                 as="a"
                 className="button-gold w-full justify-center py-3 text-xs font-bold shadow-sm"
                 defaultText={`WhatsApp Blueprint for ${travelersCount} ${travelersCount === 1 ? "Traveler" : "Travelers"}`}
+                destinationSlug={slug}
                 href={whatsappUrl(
                   `Hi Yatreo! I am planning a ${destination.name} trip for ${travelersCount} travelers with ${stayPreference}. Please share the tailored quote.`
                 )}
                 icon={MessageCircle}
                 rel="noreferrer"
-                roasts={getDestinationCtaRoasts(slug)}
                 target="_blank"
               />
               <p className="mt-2 text-center text-[11px] text-muted">
@@ -433,10 +433,10 @@ export function DestinationDetailPage() {
               as="a"
               className="button-gold self-start sm:self-auto gap-2 px-5 py-2.5 text-xs font-semibold whitespace-nowrap shadow-sm"
               defaultText="Customize This Flow"
+              destinationSlug={slug}
               href={whatsappUrl(`Hi Yatreo! I love the suggested timeline for ${destination.name}. Could we customize the days?`)}
               icon={MessageCircle}
               rel="noreferrer"
-              roasts={getDestinationCtaRoasts(slug)}
               target="_blank"
             />
           </div>
@@ -498,10 +498,10 @@ export function DestinationDetailPage() {
             as="a"
             className="button-gold w-full justify-center px-7 py-3 text-xs sm:text-sm font-bold sm:w-auto shadow-md"
             defaultText="Get My Tailor-Made Package"
+            destinationSlug={slug}
             href={whatsappUrl(`Hi Yatreo, I'd like a tailor-made package for ${destination.name}.`)}
             icon={MessageCircle}
             rel="noreferrer"
-            roasts={getDestinationCtaRoasts(slug)}
             target="_blank"
           />
         </div>

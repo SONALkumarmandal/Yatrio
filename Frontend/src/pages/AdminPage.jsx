@@ -15,6 +15,7 @@ import { demoDb, resetDemoDb } from "../services/demoDb";
 import { AdminSidebar } from "../components/admin/AdminSidebar";
 import { AdminOverview } from "../components/admin/AdminOverview";
 import { AdminCatalog } from "../components/admin/AdminCatalog";
+import { AdminButtonRoasts } from "../components/admin/AdminButtonRoasts";
 import { AdminUsers } from "../components/admin/AdminUsers";
 import { AdminProjects } from "../components/admin/AdminProjects";
 import { DestinationDrawer } from "../components/admin/DestinationDrawer";
@@ -28,6 +29,10 @@ const SECTION_META = {
   destinations: {
     title: "Destinations Catalog",
     subtitle: "Manage published itineraries, imagery, and featured spotlights",
+  },
+  roasts: {
+    title: "Hover Buttons & Copy",
+    subtitle: "Configure destination-specific and global repopping button punchlines",
   },
   projects: {
     title: "Trip Plans",
@@ -452,6 +457,20 @@ export function AdminPage() {
               onEdit={openEditDrawer}
               onToggleFeatured={handleToggleFeatured}
               onTogglePublish={handleTogglePublish}
+            />
+          )}
+
+          {activeSection === "roasts" && (
+            <AdminButtonRoasts
+              destinations={destinations}
+              onConfirm={(cfg) =>
+                setConfirmState({
+                  open: true,
+                  loading: false,
+                  ...cfg,
+                })
+              }
+              onToast={showToast}
             />
           )}
 

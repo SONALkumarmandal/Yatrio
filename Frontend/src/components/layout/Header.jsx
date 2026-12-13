@@ -8,11 +8,11 @@ import { useWishlist } from "../../context/WishlistContext";
 import { whatsappUrl } from "../../data/destinations";
 
 const TRAVEL_SERVICES = [
-  { id: "Flight", label: "Flight", Icon: Plane },
-  { id: "Train", label: "Train", Icon: Train },
-  { id: "Cruise", label: "Cruise", Icon: Ship },
-  { id: "Hotels", label: "Hotels", Icon: Hotel },
-  { id: "Cabs", label: "Cabs", Icon: Car },
+  { id: "Flight", label: "Flight", Icon: Plane, cursor: "plane" },
+  { id: "Train", label: "Train", Icon: Train, cursor: "train" },
+  { id: "Cruise", label: "Cruise", Icon: Ship, cursor: "cruise" },
+  { id: "Hotels", label: "Hotels", Icon: Hotel, cursor: "hotel" },
+  { id: "Cabs", label: "Cabs", Icon: Car, cursor: "cab" },
 ];
 
 export function Header() {
@@ -100,7 +100,7 @@ export function Header() {
               : "border-gold/40 bg-white/90 text-ink shadow-2xs"
           }`}
         >
-          {TRAVEL_SERVICES.map(({ id, label, Icon }, index) => {
+          {TRAVEL_SERVICES.map(({ id, label, Icon, cursor }, index) => {
             const isSelected = activeService === id;
             return (
               <div className="flex items-center" key={id}>
@@ -122,6 +122,7 @@ export function Header() {
                       ? "text-white/90 hover:bg-white/15 hover:text-gold"
                       : "text-teal hover:bg-gold/15 hover:text-ink"
                   }`}
+                  data-cursor={cursor}
                   title={label}
                   to={`/plan?service=${encodeURIComponent(id)}`}
                 >
@@ -221,14 +222,8 @@ export function Header() {
             defaultText="Plan on WhatsApp"
             href={whatsappUrl("Hi Yatreo! I’d like to plan a holiday.")}
             icon={MessageCircle}
+            placementKey="navbar_whatsapp"
             rel="noopener noreferrer"
-            roasts={[
-              "Tailored 1-on-1 👋",
-              "Free Itinerary. Zero Spam 🛡️",
-              "Goa plan ya sach me chalenge? 🏖️",
-              "Direct Concierge ⚡",
-              "Overthinking won't book tickets ✈️",
-            ]}
             target="_blank"
           />
 

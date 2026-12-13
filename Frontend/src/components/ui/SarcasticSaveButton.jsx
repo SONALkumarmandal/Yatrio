@@ -1,7 +1,7 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Heart } from "lucide-react";
 import { useWishlist } from "../../context/WishlistContext";
-import { getDestinationWishlistRoasts } from "../../data/destinationRoasts";
+import { ROASTS_UPDATED_EVENT, getDestinationRoasts } from "../../services/roastStore";
 
 export function SarcasticSaveButton({
   slug,
@@ -15,10 +15,17 @@ export function SarcasticSaveButton({
   const saved = isSaved(slug);
   const [hoverCount, setHoverCount] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [, setRevision] = useState(0);
   const timeoutRef = useRef(null);
 
+  useEffect(() => {
+    const onUpdated = () => setRevision((r) => r + 1);
+    window.addEventListener(ROASTS_UPDATED_EVENT, onUpdated);
+    return () => window.removeEventListener(ROASTS_UPDATED_EVENT, onUpdated);
+  }, []);
+
   const destinationSlug = slug || destination?.slug || "";
-  const roasts = customRoasts || getDestinationWishlistRoasts(destinationSlug);
+  const roasts = customRoasts || getDestinationRoasts(destinationSlug).wishlist;
 
   const handleMouseEnter = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -47,6 +54,7 @@ export function SarcasticSaveButton({
           ? "bg-white text-rose-500 shadow-md ring-2 ring-rose-400/40 px-2.5 py-2"
           : "bg-ink/65 text-white hover:bg-ink/85 hover:shadow-lg px-2.5 py-2"
       } ${className}`}
+      data-cursor="heart"
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
